@@ -1,0 +1,177 @@
+﻿/* auth.css: Register and Login. Uses the top bar and .btn from shared.css */
+
+.auth {
+    display: grid;
+    place-items: center;
+    padding: 2rem 1rem 3rem;
+}
+
+.password-field {
+    position: relative;
+    display: block;
+}
+
+.password-field input {
+    padding-right: 3.5rem;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 0.35rem;
+    right: 0.35rem;
+    display: grid;
+    place-items: center;
+    width: 2.8rem;
+    height: 2.8rem;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    color: var(--navy);
+    font-size: 1.35rem;
+    cursor: pointer;
+}
+
+.password-toggle img {
+    display: block;
+    width: 1.35rem;
+    height: 1.35rem;
+    object-fit: contain;
+}
+
+.password-toggle:hover {
+    color: var(--violet);
+}
+
+.password-toggle:focus-visible {
+    outline: 0.2rem solid var(--violet);
+    outline-offset: 0.1rem;
+    border-radius: 0.4rem;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 32rem;
+    padding: 2rem;
+    background: var(--white);
+    border: var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+    .auth-card h2 {
+        margin: 0 0 0.25rem;
+        font-size: 2rem;
+    }
+
+.auth-sub {
+    margin: 0 0 1.5rem;
+    font-size: 1.1rem;
+}
+
+/* ===== Parent / Teacher choice ===== */
+.role-group {
+    margin: 0 0 1.5rem;
+    padding: 0;
+    border: 0;
+}
+
+    .role-group legend {
+        margin-bottom: 0.5rem;
+        padding: 0;
+        font-weight: 600;
+    }
+
+.role-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.role-card {
+    position: relative;
+    display: block;
+    cursor: pointer;
+}
+
+    /* the real radio button is hidden but still works with the keyboard */
+    .role-card input {
+        position: absolute;
+        opacity: 0;
+    }
+
+.role-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    height: 100%;
+    padding: 1rem;
+    background: var(--white);
+    border: 0.15rem solid var(--navy);
+    border-radius: 0.75rem;
+}
+
+.role-card-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.role-card-note {
+    font-size: 0.95rem;
+}
+
+.role-card input:checked + .role-card-body {
+    background: var(--sun);
+    color: #000;
+    box-shadow: 0.25rem 0.25rem 0 var(--navy);
+}
+
+.role-card input:focus-visible + .role-card-body {
+    outline: 0.25rem solid var(--violet);
+    outline-offset: 0.15rem;
+}
+
+/* ===== Fields ===== */
+.field {
+    display: block;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+    .field input {
+        display: block;
+        width: 100%;
+        margin-top: 0.35rem;
+        padding: 0.7rem 0.9rem;
+        background: var(--white);
+        border: 0.15rem solid var(--navy);
+        border-radius: 0.75rem;
+        color: inherit;
+        font: inherit;
+        font-weight: 400;
+    }
+
+        .field input:focus-visible {
+            outline: 0.25rem solid var(--violet);
+            outline-offset: 0.1rem;
+        }
+
+.auth-submit {
+    width: 100%;
+    margin-top: 0.5rem;
+}
+
+.auth-switch {
+    margin: 1.25rem 0 0;
+    text-align: center;
+}
+
+    .auth-switch a {
+        font-weight: 600;
+        text-decoration: underline;
+    }
+
+@media (max-width: 480px) {
+    .role-grid {
+        grid-template-columns: 1fr;
+    }
+}

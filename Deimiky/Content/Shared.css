@@ -1,0 +1,308 @@
+﻿/* shared.css: loads LAST in _Layout so it can adjust the other CSS files */
+
+:root {
+    --toolbar-h: 2.75rem;
+    --strip-h: 4.5rem;
+}
+
+/* Keep Learning Hub action cards in the original rectangular design. */
+.hub-links .hub-link {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-direction: column !important;
+    min-height: 9rem !important;
+    height: 9rem !important;
+    padding: 1.25rem !important;
+    border: 0.2rem solid var(--navy) !important;
+    border-radius: var(--radius) !important;
+    box-shadow: var(--shadow) !important;
+    text-align: center !important;
+}
+
+.hub-links .hub-link--assess {
+    background: var(--sun) !important;
+    color: var(--navy) !important;
+}
+
+.hub-links .hub-link--awards {
+    background: var(--tomato) !important;
+    color: var(--white) !important;
+}
+
+/* make room for the fixed toolbar (top) and presenter strip (bottom) */
+body {
+    padding-top: var(--toolbar-h);
+    padding-bottom: var(--strip-h);
+}
+
+/* sticky headers sit just under the toolbar */
+.site-header {
+    top: var(--toolbar-h);
+}
+
+/* top bar used on the inner pages (About, References, Hub, Register, dashboards) */
+.page-bar {
+    position: sticky;
+    top: var(--toolbar-h);
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    height: 4rem;
+    padding: 0 1.5rem;
+    background: var(--navy);
+    border-bottom: 0.25rem solid var(--sun);
+}
+
+.back-link {
+    flex: none;
+    padding: 0.3rem 1rem;
+    border: 0.15rem solid var(--sun);
+    border-radius: 999px;
+    color: var(--sun);
+    font-weight: 600;
+}
+
+    .back-link:hover {
+        background: var(--sun);
+        color: var(--navy);
+    }
+
+.page-title {
+    margin: 0;
+    color: var(--white);
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+/* buttons (links or <button>) */
+.btn {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    background: var(--sun);
+    border: var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0.25rem 0.25rem 0 var(--navy);
+    color: var(--navy);
+    font-family: inherit;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn--plain {
+    background: var(--white);
+}
+
+.btn:hover:not(:disabled) {
+    transform: translate(0.15rem, 0.15rem);
+    box-shadow: 0.1rem 0.1rem 0 var(--navy);
+}
+
+@media (min-width: 801px) {
+    .hero {
+        min-height: calc(100vh - var(--header-h) - var(--toolbar-h) - var(--strip-h));
+    }
+}
+
+@media (max-width: 800px) {
+    .course-bar {
+        top: var(--toolbar-h);
+    }
+}
+
+/* ===== Accessibility toolbar (top) ===== */
+.a11y-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    height: var(--toolbar-h);
+    padding: 0 1rem;
+    background: var(--navy);
+    color: #fff;
+    border-bottom: 0.15rem solid var(--sun);
+}
+
+.a11y-brand {
+    display: flex;
+    align-items: center;
+    height: 2.4rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+
+.a11y-brand img {
+    display: block;
+    width: auto;
+    height: 2.25rem;
+    max-width: 9rem;
+}
+
+.a11y-tools {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.a11y-btn {
+    padding: 0.25rem 0.8rem;
+    background: transparent;
+    border: 0.15rem solid var(--sun);
+    border-radius: 999px;
+    color: inherit;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+    .a11y-btn:hover {
+        background: rgba(255, 255, 255, 0.15);
+    }
+
+    .a11y-btn:focus-visible {
+        outline: 0.2rem solid #fff;
+        outline-offset: 0.15rem;
+    }
+
+    /* JavaScript sets aria-pressed="true" when a tool is on */
+    .a11y-btn[aria-pressed="true"] {
+        background: var(--sun);
+        color: #000;
+    }
+
+/* ===== Presenter strip (bottom) ===== */
+.presenter-strip {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    height: var(--strip-h);
+    padding: 0 1rem;
+    background: var(--navy);
+    color: #fff;
+    border-top: 0.25rem solid var(--sun);
+}
+
+.guides {
+    display: flex;
+    flex: none;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.guide {
+    width: 3rem;
+    height: 3rem;
+    overflow: hidden;
+    background: var(--tomato); /* shows while you don't have photos yet */
+    border: 0.15rem solid var(--sun);
+    border-radius: 50%;
+}
+
+    .guide:nth-child(4n + 2) {
+        background: var(--grass);
+    }
+
+    .guide:nth-child(4n + 3) {
+        background: var(--violet);
+    }
+
+    .guide:nth-child(4n) {
+        background: var(--sun);
+    }
+
+    .guide img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+.caption {
+    flex: 1;
+    max-height: 3.25rem;
+    margin: 0;
+    padding: 0.4rem 0.9rem;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    line-height: 1.3;
+}
+
+@media (max-width: 600px) {
+    .presenter-strip {
+        gap: 0.75rem;
+    }
+
+    .guides {
+        gap: 0.25rem;
+    }
+
+    .guide {
+        width: 2rem;
+        height: 2rem;
+    }
+
+    .caption {
+        font-size: 0.85rem;
+    }
+}
+
+/* ===== Bigger text: JavaScript adds .large-text to <html> ===== */
+html.large-text {
+    font-size: 125%;
+}
+
+/* ===== High contrast: JavaScript adds .high-contrast to <html> ===== */
+html.high-contrast {
+    --sky: #000;
+    --white: #000;
+    --navy: #fff;
+    --sun: #ffe600;
+    --tomato: #ff7b72;
+    --grass: #3dff9a;
+    --violet: #b9a6ff;
+}
+
+    /* bars and footers stay black with light text */
+    html.high-contrast .site-header,
+    html.high-contrast .page-bar,
+    html.high-contrast .course-bar,
+    html.high-contrast .site-footer,
+    html.high-contrast .a11y-bar,
+    html.high-contrast .presenter-strip {
+        background: #000;
+        color: #fff;
+        border-color: var(--sun);
+    }
+
+    html.high-contrast .page-title,
+    html.high-contrast .course-title,
+    html.high-contrast .footer-brand {
+        color: #fff;
+    }
+
+    /* text on bright fills stays black */
+    html.high-contrast .hero-link,
+    html.high-contrast .btn:not(.btn--plain),
+    html.high-contrast .example,
+    html.high-contrast .back-link:hover {
+        color: #000;
+    }

@@ -1,0 +1,13 @@
+# Visual Studio user and build artifacts
+.vs/
+**/bin/
+**/obj/
+*.user
+*.suo
+
+# NuGet packages restored locally
+packages/
+
+# Local database files
+*.mdf
+*.ldf

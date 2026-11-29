@@ -1,0 +1,133 @@
+body {
+  background: #f5faf8;
+  overflow-x: hidden;
+}
+
+.site-header {
+  background: #073b32;
+  border-bottom-color: #54d18b;
+}
+
+.ticker-set span:nth-child(4n + 2),
+.ticker-set span:nth-child(4n + 3),
+.ticker-set span:nth-child(4n) {
+  color: #d7f5e3;
+}
+
+.hero {
+  max-width: none;
+  min-height: calc(100vh - var(--header-h) + var(--toolbar-h));
+  padding: clamp(2rem, 6vw, 5rem) max(2rem, calc((100% - 72rem) / 2));
+  background: linear-gradient(135deg, #073b32 0%, #0b5b48 58%, #123f36 100%);
+  grid-template-columns: minmax(0, 1.5fr) minmax(16rem, 0.8fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  right: -10rem;
+  bottom: -13rem;
+  width: 42rem;
+  height: 28rem;
+  border: 5rem solid rgba(84, 209, 139, 0.12);
+  border-radius: 50%;
+  transform: rotate(-18deg);
+  pointer-events: none;
+}
+
+.title-card {
+  position: relative;
+  z-index: 1;
+  grid-row: 1 / span 3;
+  justify-content: center;
+  padding: clamp(2rem, 6vw, 5rem);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: #fff;
+}
+
+.title-card h1 {
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  letter-spacing: -0.05em;
+}
+
+.title-card p {
+  max-width: 34rem;
+  color: #d7f5e3;
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+}
+
+.hero-link {
+  position: relative;
+  z-index: 1;
+  grid-column: 2;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0.2rem solid #073b32;
+  border-radius: 1.25rem;
+  box-shadow: 0.25rem 0.25rem 0 #031f1a;
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.hero-link--about {
+  grid-row: 1;
+  background: #ffc93c !important;
+  color: #073b32 !important;
+}
+
+.hero-link--login {
+  grid-row: 2;
+  background: #7a5cfa !important;
+  color: #fff !important;
+}
+
+.hero-link--regis {
+  grid-row: 3;
+  background: #ff5a4f !important;
+  color: #fff !important;
+}
+
+.hero-link--about:hover,
+.hero-link--login:hover,
+.hero-link--regis:hover {
+  background: #54d18b !important;
+  color: #073b32 !important;
+  box-shadow: 0.1rem 0.1rem 0 #031f1a;
+  transform: translate(0.15rem, 0.15rem);
+}
+
+.home-references {
+  background: #fff;
+  border-top: 0.35rem solid #073b32;
+}
+
+@media (max-width: 800px) {
+  .hero {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    min-height: 0;
+  }
+
+  .title-card {
+    grid-row: auto;
+    min-height: 18rem;
+  }
+
+  .hero-link,
+  .hero-link--about,
+  .hero-link--login,
+  .hero-link--regis {
+    grid-column: 1;
+    grid-row: auto;
+    min-height: 5rem;
+  }
+}

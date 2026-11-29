@@ -1,0 +1,159 @@
+﻿/* material.css: Add Material page. Loads after dashboard.css (which gives .dash, .dash-field and select) */
+
+.material-form {
+    max-width: 44rem;
+    padding: 2rem;
+    background: var(--white);
+    border: var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+    .material-form .dash-field {
+        margin-bottom: 1.25rem;
+    }
+
+.dash input[type="text"],
+.dash input[type="url"],
+.dash input[type="file"] {
+    padding: 0.6rem 0.8rem;
+    background: var(--white);
+    border: 0.15rem solid var(--navy);
+    border-radius: 0.6rem;
+    color: inherit;
+    font: inherit;
+    font-weight: 400;
+}
+
+.dash input:focus-visible,
+.dash select:focus-visible {
+    outline: 0.25rem solid var(--violet);
+    outline-offset: 0.1rem;
+}
+
+/* ===== Material type picker: pure CSS, no JavaScript ===== */
+.type-picker {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+    /* the real radio buttons are hidden but still work with the keyboard */
+    .type-picker > input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+.type-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 1rem;
+    background: var(--white);
+    border: 0.15rem solid var(--navy);
+    border-radius: 0.75rem;
+    cursor: pointer;
+}
+
+.type-card-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.type-card-note {
+    font-size: 0.95rem;
+}
+
+.type-picker > input:checked + .type-card {
+    background: var(--sun);
+    color: #000;
+    box-shadow: 0.25rem 0.25rem 0 var(--navy);
+}
+
+.type-picker > input:focus-visible + .type-card {
+    outline: 0.25rem solid var(--violet);
+    outline-offset: 0.15rem;
+}
+
+/* only the field that matches the checked radio is shown */
+.type-field {
+    display: none;
+    grid-column: 1 / -1;
+}
+
+#type-youtube:checked ~ .type-field--youtube,
+#type-ppt:checked ~ .type-field--ppt,
+#type-word:checked ~ .type-field--word {
+    display: block;
+}
+
+.type-field .dash-field {
+    margin-bottom: 0;
+}
+
+/* ===== Materials list ===== */
+.material-list {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.material {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--white);
+    border: var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.material-type {
+    flex: none;
+    padding: 0.25rem 0.8rem;
+    border: 0.15rem solid var(--navy);
+    border-radius: 999px;
+    color: #000;
+    font-weight: 700;
+}
+
+.material-type--youtube {
+    background: var(--tomato);
+}
+
+.material-type--ppt {
+    background: var(--sun);
+}
+
+.material-type--word {
+    background: var(--sky);
+    color: var(--navy);
+}
+
+.material-info {
+    flex: 1;
+    min-width: 12rem;
+}
+
+.material-title {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.material-meta {
+    font-size: 1rem;
+}
+
+.material .btn {
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    box-shadow: 0.15rem 0.15rem 0 var(--navy);
+}

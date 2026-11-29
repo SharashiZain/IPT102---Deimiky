@@ -1,0 +1,34 @@
+﻿@{
+    ViewBag.Title = "Certificate";
+}
+
+@section Styles {
+    <link href="~/Content/dashboard.css" rel="stylesheet" />
+    <link href="~/Content/achievements.css" rel="stylesheet" />
+}
+
+<header class="page-bar">
+    <a class="back-link" href="@Url.Action("Achievements", "Home")">Achievements</a>
+    <h1 class="page-title">Certificate</h1>
+</header>
+
+<main class="dash">
+
+    <!-- Sample name and course -->
+    <div class="certificate">
+        <p class="certificate-brand">DEIMIKY</p>
+        <h2 class="certificate-title">Certificate of Completion</h2>
+        <p>This certifies that</p>
+        <p class="certificate-name">Student name</p>
+        <p>has completed the course</p>
+        <p class="certificate-course">Reading</p>
+
+        <div class="certificate-foot">
+            <div><span class="sign-line"></span>Instructor</div>
+            <div><span class="sign-line"></span>Date</div>
+        </div>
+    </div>
+
+    <p class="dash-note print-hint">Press Ctrl+P to print this certificate.</p>
+
+</main>

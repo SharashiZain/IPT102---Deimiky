@@ -1,0 +1,503 @@
+/* course.css: loads AFTER style.css, so it reuses the colors/font defined there */
+
+:root {
+  --bar-h: 4rem;
+  --sidebar-w: 22rem;
+}
+
+/* ===== Page frame: top bar + two panels that scroll on their own ===== */
+.course-page {
+  height: 100vh;
+  display: grid;
+  grid-template-rows: var(--bar-h) 1fr;
+  overflow: hidden;
+}
+
+button {
+  font-family: inherit;
+}
+
+button:focus-visible {
+  outline: 0.25rem solid var(--violet);
+  outline-offset: -0.25rem;
+}
+
+/* ===== Top bar ===== */
+.course-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0 1.5rem;
+  background: var(--navy);
+  border-bottom: 0.25rem solid var(--sun);
+}
+
+.back-link {
+  flex: none;
+  padding: 0.3rem 1rem;
+  border: 0.15rem solid var(--sun);
+  border-radius: 999px;
+  color: var(--sun);
+  font-weight: 600;
+}
+
+.back-link:hover {
+  background: var(--sun);
+  color: var(--navy);
+}
+
+.course-title {
+  margin: 0;
+  overflow: hidden;
+  color: var(--white);
+  font-size: 1.4rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ===== Layout of the two panels ===== */
+.course {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) 1fr;
+  gap: 1.5rem;
+  min-height: 0;
+  padding: 1.5rem;
+}
+
+.outline,
+.lesson-panel {
+  min-height: 0;
+  background: var(--white);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* ===== Course outline (left) ===== */
+.outline {
+  overflow-y: auto;
+}
+
+.outline-title {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin: 0;
+  padding: 1rem 1.25rem;
+  background: var(--white);
+  border-bottom: var(--border);
+  font-size: 1.25rem;
+}
+
+/* each module gets its own color */
+.module--addition       { --module-color: var(--sun); }
+.module--subtraction    { --module-color: var(--tomato); }
+.module--multiplication { --module-color: var(--grass); }
+.module--division       { --module-color: var(--violet); }
+
+/* same colors by color name, for pages whose modules aren't operators (Numbers, Shapes, Counting) */
+.module--sun    { --module-color: var(--sun); }
+.module--tomato { --module-color: var(--tomato); }
+.module--grass  { --module-color: var(--grass); }
+.module--violet { --module-color: var(--violet); }
+
+.module {
+  border-left: 0.5rem solid var(--module-color);
+  border-bottom: 0.15rem solid var(--sky);
+}
+
+.module-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.9rem 1.25rem 0.5rem;
+  background: none;
+  border: 0;
+  color: inherit;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.module-chevron {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-right: 0.2rem solid var(--navy);
+  border-bottom: 0.2rem solid var(--navy);
+  transform: rotate(45deg);
+  transition: transform 0.15s;
+}
+
+/* JavaScript adds is-collapsed to a module to fold it */
+.module.is-collapsed .module-chevron {
+  transform: rotate(-45deg);
+}
+
+.module.is-collapsed .topic-list {
+  display: none;
+}
+
+/* progress bar: JavaScript changes --progress (0% to 100%) */
+.module-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 1.25rem 0.75rem;
+}
+
+.module-bar {
+  flex: 1;
+  height: 0.6rem;
+  overflow: hidden;
+  background: var(--sky);
+  border-radius: 999px;
+}
+
+.module-bar-fill {
+  display: block;
+  width: var(--progress, 0%);
+  height: 100%;
+  background: var(--module-color);
+  transition: width 0.3s;
+}
+
+.module-count {
+  font-size: 0.85rem;
+}
+
+/* topic list with a dotted line connecting the dots */
+.topic-list {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0.75rem;
+  list-style: none;
+}
+
+.topic-list::before {
+  content: "";
+  position: absolute;
+  top: 1rem;
+  bottom: 1.5rem;
+  left: 1.7rem;
+  border-left: 0.15rem dotted rgba(27, 42, 73, 0.4);
+}
+
+.topic {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.6rem 1.25rem;
+  background: none;
+  border: 0;
+  color: inherit;
+  font-size: 1rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.topic:hover,
+.topic.is-current {
+  background: var(--sky);
+}
+
+.topic.is-current {
+  font-weight: 600;
+}
+
+.topic-dot {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  background: var(--white);
+  border: 0.15rem solid var(--navy);
+  border-radius: 50%;
+  color: var(--white);
+  font-size: 0.7rem;
+  line-height: 1;
+}
+
+.topic.is-current .topic-dot {
+  background: var(--sun);
+}
+
+.topic.is-done .topic-dot {
+  background: var(--grass);
+  border-color: var(--grass);
+}
+
+.topic.is-done .topic-dot::before {
+  content: "✓";
+}
+
+/* ===== Lesson panel (right) ===== */
+.lesson-panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.lesson-path {
+  margin: 0;
+  padding: 1rem 1.5rem;
+  border-bottom: var(--border);
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.lesson-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2rem 1.5rem;
+}
+
+.lesson {
+  max-width: 44rem;
+  margin: 0 auto;
+}
+
+.lesson.is-hidden,
+.feedback.is-hidden {
+  display: none;
+}
+
+.lesson h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.lesson p,
+.lesson li {
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+.placeholder {
+  color: rgba(27, 42, 73, 0.6);
+  font-style: italic;
+}
+
+.example {
+  margin: 1.5rem 0;
+  padding: 1.5rem;
+  background: var(--sun);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  font-size: 3rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.column-sum {
+  width: fit-content;
+  margin: 1.5rem auto;
+  padding: 1rem 1.5rem;
+  background: var(--sky);
+  border: var(--border);
+  border-radius: var(--radius);
+  font: 700 2rem/1.3 "Courier New", monospace;
+}
+
+.steps {
+  padding-left: 1.5rem;
+}
+
+.steps li {
+  margin-bottom: 0.75rem;
+}
+
+/* grid of number boxes (Numbers course) */
+.number-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(3.5rem, 1fr));
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lesson .number-grid li {
+  padding: 0.6rem 0;
+  background: var(--sky);
+  border: 0.15rem solid var(--navy);
+  border-radius: 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* shapes drawn with CSS (Shapes course) */
+.shape-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 2rem;
+  margin: 1.5rem 0;
+}
+
+.shape-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.shape {
+  width: 6rem;
+  height: 6rem;
+}
+
+.shape--circle    { background: var(--tomato); border-radius: 50%; }
+.shape--square    { background: var(--sun); }
+.shape--triangle  { background: var(--grass); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.shape--rectangle { background: var(--violet); width: 9rem; height: 5rem; }
+.shape--oval      { background: var(--tomato); width: 9rem; height: 5rem; border-radius: 50%; }
+.shape--star      { background: var(--sun); clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+
+/* groups of dots to count (Counting course) */
+.count-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.count-group li {
+  width: 2.5rem;
+  height: 2.5rem;
+  background: var(--tomato);
+  border: 0.15rem solid var(--navy);
+  border-radius: 50%;
+}
+
+/* ===== Quiz ===== */
+.quiz {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.quiz legend {
+  margin-bottom: 1rem;
+  padding: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  padding: 0.9rem 1.1rem;
+  background: var(--white);
+  border: 0.15rem solid var(--navy);
+  border-radius: 0.75rem;
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+
+.choice:hover {
+  background: var(--sky);
+}
+
+.choice input {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--navy);
+}
+
+.quiz-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.feedback {
+  margin: 1rem 0 0;
+  padding: 0.9rem 1.1rem;
+  background: var(--sky);
+  border-left: 0.4rem solid var(--grass);
+}
+
+/* ===== Buttons (Submit, Show feedback, Previous, Next) ===== */
+.btn {
+  padding: 0.8rem 1.5rem;
+  background: var(--sun);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0.25rem 0.25rem 0 var(--navy);
+  color: var(--navy);
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn--plain {
+  background: var(--white);
+}
+
+.btn:hover:not(:disabled) {
+  transform: translate(0.15rem, 0.15rem);
+  box-shadow: 0.1rem 0.1rem 0 var(--navy);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.lesson-nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  border-top: var(--border);
+}
+
+/* ===== Smaller screens: stack the panels and scroll the whole page ===== */
+@media (max-width: 800px) {
+  .course-page {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+
+  .course-bar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    height: var(--bar-h);
+  }
+
+  .course {
+    grid-template-columns: 1fr;
+  }
+
+  .outline {
+    max-height: 20rem;
+  }
+
+  .lesson-panel {
+    min-height: 28rem;
+  }
+
+  .example {
+    font-size: 2.25rem;
+  }
+}

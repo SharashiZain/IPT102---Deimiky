@@ -1,0 +1,31 @@
+﻿@{
+    ViewBag.Title = "Log in";
+}
+
+@section Styles {
+    <link href="~/Content/auth.css" rel="stylesheet" />
+}
+
+<header class="page-bar">
+    <a class="back-link" href="@Url.Action("Index", "Home")">Home</a>
+    <h1 class="page-title">Log in</h1>
+</header>
+
+<main class="auth">
+    <!-- The backend will handle this form later -->
+    <form class="auth-card" method="post">
+        <h2>Welcome back</h2>
+        <p class="auth-sub">Log in as a parent or teacher.</p>
+        @Html.ValidationSummary(true, "")
+
+        <label class="field">Email <input type="email" name="email" required></label>
+        <label class="field">Password <span class="password-field"><input id="password" type="password" name="password" required><button class="password-toggle" type="button" data-target="password" data-hidden-image="@Url.Content("~/Content/images/passwordhidden.png")" data-visible-image="@Url.Content("~/Content/images/passwordview.png")" aria-label="Show password"><img src="@Url.Content("~/Content/images/passwordhidden.png")" alt=""></button></span></label>
+
+        <button class="btn auth-submit" type="submit">Log in</button>
+        <p class="auth-switch">Not registered yet? <a href="@Url.Action("Register", "Home")">Create an account first</a>.</p>
+    </form>
+</main>
+
+@section Scripts {
+    <script src="~/Scripts/auth.js"></script>
+}

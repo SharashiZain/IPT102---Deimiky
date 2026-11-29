@@ -1,0 +1,14 @@
+﻿@{
+    int guideCount = 6;   // change this number to match how many team members you have
+}
+
+<div class="presenter-strip" aria-label="Presenter guides">
+    <ul class="guides">
+        @for (int i = 1; i <= guideCount; i++)
+        {
+            <li class="guide"><img src="~/Content/images/guide-@(i).jpg" alt=""></li>
+        }
+    </ul>
+
+    <p class="caption" id="caption" aria-live="polite">Your kind but creppy and suspicious developers....</p>
+</div>

@@ -1,0 +1,174 @@
+﻿/* assessments.css: Assessments page. Loads after dashboard.css (which gives .dash, .dash-field, select, .table-wrap and .roster) */
+
+/* ===== Assessment tabs: pure CSS, no JavaScript ===== */
+.tabs {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 1rem;
+}
+
+    /* the real radio buttons are hidden but still work with the keyboard */
+    .tabs > input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+.tab-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 1rem;
+    background: var(--white);
+    border: 0.15rem solid var(--navy);
+    border-radius: 0.75rem;
+    cursor: pointer;
+}
+
+.tab-card-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.tab-card-note {
+    font-size: 0.95rem;
+}
+
+.tabs > input:checked + .tab-card {
+    background: var(--sun);
+    color: #000;
+    box-shadow: 0.25rem 0.25rem 0 var(--navy);
+}
+
+.tabs > input:focus-visible + .tab-card {
+    outline: 0.25rem solid var(--violet);
+    outline-offset: 0.15rem;
+}
+
+/* only the panel that matches the checked radio is shown */
+.tab-panel {
+    display: none;
+    grid-column: 1 / -1;
+    margin-top: 0.5rem;
+}
+
+#tab-m1:checked ~ .tab-panel--m1,
+#tab-m2:checked ~ .tab-panel--m2,
+#tab-finals:checked ~ .tab-panel--finals {
+    display: block;
+}
+
+/* ===== Questions (big type, easy to show to a class) ===== */
+.question-list {
+    display: grid;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.question {
+    padding: 1.5rem;
+    background: var(--white);
+    border: var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.question-text {
+    margin: 0 0 1rem;
+    font-size: 1.6rem;
+    font-weight: 600;
+}
+
+.question-number {
+    display: inline-grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-right: 0.75rem;
+    background: var(--sun);
+    border: 0.15rem solid var(--navy);
+    border-radius: 50%;
+    color: #000;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+    .choices li {
+        padding: 0.75rem 1rem;
+        border: 0.15rem solid var(--navy);
+        border-radius: 0.75rem;
+        font-size: 1.3rem;
+    }
+
+.panel-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+/* ===== Record scores ===== */
+.record-form {
+    max-width: 52rem;
+    padding: 2rem;
+    background: var(--white);
+    border: var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.record-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.dash input[type="number"] {
+    padding: 0.5rem 0.7rem;
+    background: var(--white);
+    border: 0.15rem solid var(--navy);
+    border-radius: 0.6rem;
+    color: inherit;
+    font: inherit;
+    font-weight: 400;
+}
+
+.dash input:focus-visible,
+.dash select:focus-visible {
+    outline: 0.25rem solid var(--violet);
+    outline-offset: 0.1rem;
+}
+
+.recent-title {
+    margin-top: 2.5rem;
+}
+
+/* ===== Printing: only the questions ===== */
+@media print {
+    .a11y-bar,
+    .presenter-strip,
+    .page-bar,
+    .record-section,
+    .tabs > label,
+    .panel-actions {
+        display: none;
+    }
+
+    body {
+        padding: 0;
+    }
+}

@@ -1,0 +1,103 @@
+﻿@{
+    ViewBag.Title = "Math Playground";
+}
+
+@section Styles {
+    <link href="~/Content/about.css" rel="stylesheet" />
+    <link href="~/Content/netacad-home.css" rel="stylesheet" />
+}
+
+<!-- ===== HEADER (stays visible while scrolling) ===== -->
+<header class="site-header">
+    <div class="ticker">
+
+        <!-- Track 1: numbers (visible at first) -->
+        <div class="ticker-track" id="numbers-track">
+            <div class="ticker-set">
+                <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+            </div>
+            <div class="ticker-set">
+                <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+            </div>
+            <div class="ticker-set">
+                <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+            </div>
+        </div>
+
+        <!-- Track 2: shapes (hidden at first; JavaScript swaps it in) -->
+        <div class="ticker-track is-hidden" id="shapes-track">
+            <div class="ticker-set">
+                <span>●</span><span>■</span><span>▲</span><span>◆</span><span>★</span>
+                <span>⬟</span><span>⬢</span><span>♥</span><span>⬭</span><span>✚</span>
+            </div>
+            <div class="ticker-set">
+                <span>●</span><span>■</span><span>▲</span><span>◆</span><span>★</span>
+                <span>⬟</span><span>⬢</span><span>♥</span><span>⬭</span><span>✚</span>
+            </div>
+            <div class="ticker-set">
+                <span>●</span><span>■</span><span>▲</span><span>◆</span><span>★</span>
+                <span>⬟</span><span>⬢</span><span>♥</span><span>⬭</span><span>✚</span>
+            </div>
+        </div>
+
+    </div>
+</header>
+
+<main>
+
+    <!-- ===== HERO: title card + link boxes ===== -->
+    <section class="hero">
+        <div class="title-card">
+            <h1>DEIMIKY</h1>
+            <p>Learn what are numbers, shapes, math operators and how to count.</p>
+        </div>
+
+        <a class="hero-link hero-link--about" href="@Url.Action("About", "Home")">About Us</a>
+        @if (Session["User"] == null)
+        {
+            <a class="hero-link hero-link--login" href="@Url.Action("Login", "Home")">Login</a>
+            <a class="hero-link hero-link--regis" href="@Url.Action("Register", "Home")">Register</a>
+        }
+        else
+        {
+            var user = Session["User"] as MathPlayground.Data.UserAccount;
+            <a class="hero-link hero-link--login" href="@Url.Action(user.Role == "Teacher" ? "TeacherDashboard" : "ParentDashboard", "Home")">Go to dashboard</a>
+        }
+    </section>
+
+    @*
+        ===== TOPICS (kept hidden, like in your version) =====
+        <section class="topics">
+            <h2 id="topics-heading">Pick something to learn</h2>
+
+            <div class="topic-grid">
+                <a class="topic-card" href="@Url.Action("Numbers", "Home")">
+                    <img src="~/Content/images/numbers.png" alt="">
+                    <span>Numbers</span>
+                </a>
+                <a class="topic-card" href="@Url.Action("Shapes", "Home")">
+                    <img src="~/Content/images/shapes.png" alt="">
+                    <span>Shapes</span>
+                </a>
+                <a class="topic-card" href="@Url.Action("Counting", "Home")">
+                    <img src="~/Content/images/counting.png" alt="">
+                    <span>Counting</span>
+                </a>
+                <a class="topic-card" href="@Url.Action("Operations", "Home")">
+                    <img src="~/Content/images/operations.png" alt="">
+                    <span>Math Operations</span>
+                </a>
+            </div>
+        </section>
+    *@
+
+</main>
+
+@Html.Partial("_ReferencesSection")
+
+@section Scripts {
+    <script src="~/Scripts/home.js"></script>
+}

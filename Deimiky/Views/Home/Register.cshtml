@@ -1,0 +1,53 @@
+@{
+    ViewBag.Title = "Register"; // Registration page
+}
+
+@section Styles {
+    <link href="~/Content/auth.css" rel="stylesheet" />
+}
+
+<header class="page-bar">
+    <a class="back-link" href="@Url.Action("Index", "Home")">Home</a>
+    <h1 class="page-title">Register</h1>
+</header>
+
+<main class="auth">
+    <!-- The backend will handle this form later -->
+    <form class="auth-card" method="post">
+        <h2>Create your account</h2>
+        <p class="auth-sub">Only parents and teachers need an account.</p>
+        @Html.ValidationSummary(true, "")
+
+        <fieldset class="role-group">
+            <legend>I am a</legend>
+            <div class="role-grid">
+                <label class="role-card">
+                    <input type="radio" name="role" value="parent" checked>
+                    <span class="role-card-body">
+                        <span class="role-card-title">Parent</span>
+                        <span class="role-card-note">Up to 3 children at home</span>
+                    </span>
+                </label>
+                <label class="role-card">
+                    <input type="radio" name="role" value="teacher">
+                    <span class="role-card-body">
+                        <span class="role-card-title">Teacher</span>
+                        <span class="role-card-note">A whole class of students</span>
+                    </span>
+                </label>
+            </div>
+        </fieldset>
+
+        <label class="field">Full name <input type="text" name="fullName" required></label>
+        <label class="field">Email <input type="email" name="email" required></label>
+        <label class="field">Password <span class="password-field"><input id="password" type="password" name="password" required><button class="password-toggle" type="button" data-target="password" data-hidden-image="@Url.Content("~/Content/images/passwordhidden.png")" data-visible-image="@Url.Content("~/Content/images/passwordview.png")" aria-label="Show password"><img src="@Url.Content("~/Content/images/passwordhidden.png")" alt=""></button></span></label>
+        <label class="field">Confirm password <span class="password-field"><input id="confirmPassword" type="password" name="confirmPassword" required><button class="password-toggle" type="button" data-target="confirmPassword" data-hidden-image="@Url.Content("~/Content/images/passwordhidden.png")" data-visible-image="@Url.Content("~/Content/images/passwordview.png")" aria-label="Show password"><img src="@Url.Content("~/Content/images/passwordhidden.png")" alt=""></button></span></label>
+
+        <button class="btn auth-submit" type="submit">Create account</button>
+        <p class="auth-switch">Already have an account? <a href="@Url.Action("Login", "Home")">Log in</a></p>
+    </form>
+</main>
+
+@section Scripts {
+    <script src="~/Scripts/auth.js"></script>
+}
