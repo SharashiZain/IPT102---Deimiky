@@ -1,0 +1,71 @@
+@model MathPlayground.Assessment.ReviewAssessmentViewModel
+@{
+    ViewBag.Title = "Review generated questions";
+    string[] courses = { "Reading", "Numbers", "Counting", "Shapes", "Basic Calculation" };
+}
+
+@section Styles {
+    <link href="~/Content/dashboard.css" rel="stylesheet" />
+    <link href="~/Content/assessments.css" rel="stylesheet" />
+    <link href="~/Content/material.css" rel="stylesheet" />
+}
+
+<header class="page-bar">
+    <a class="back-link" href="@Url.Action("Upload", "Quiz")">Back to upload</a>
+    <h1 class="page-title">Review generated questions</h1>
+</header>
+
+<main class="dash">
+    @if (TempData["Error"] != null)
+    {
+        <p class="dash-note" role="alert" style="color:#b00020;font-weight:bold">@TempData["Error"]</p>
+    }
+    <p class="dash-note">Check every question and answer. Untick questions you do not want to save. You can edit the text before saving.</p>
+
+    @using (Html.BeginForm("SaveGenerated", "Quiz", FormMethod.Post, new { @class = "material-form" }))
+    {
+        @Html.AntiForgeryToken()
+        <label class="dash-field">Assessment title
+            <input type="text" name="title" required maxlength="150" value="@Model.Draft.Title" />
+        </label>
+        <label class="dash-field">Course
+            <select name="course">
+                <option @(Model.Draft.Course == "All courses" ? "selected" : "")>All courses</option>
+                @foreach (var course in courses) { <option @(Model.Draft.Course == course ? "selected" : "")>@course</option> }
+            </select>
+        </label>
+        <p class="dash-note">For ages @Model.Draft.AgeRange</p>
+
+        @for (int i = 0; i < Model.Questions.Count; i++)
+        {
+            var question = Model.Questions[i];
+            <section class="question">
+                <label class="dash-field">
+                    <input type="checkbox" name="selectedQuestions" value="@i" checked /> Keep question @(i + 1)
+                </label>
+                <label class="dash-field">Question
+                    <textarea name="questionText" rows="2" maxlength="500" required>@question.QuestionText</textarea>
+                </label>
+                @for (int choice = 0; choice < 4; choice++)
+                {
+                    <label class="dash-field">Option @((char)('A' + choice))
+                        <input type="text" name="choices" maxlength="200" required value="@question.Options[choice]" />
+                    </label>
+                }
+                <label class="dash-field">Correct answer
+                    <select name="correctAnswers" required>
+                        @for (int choice = 0; choice < 4; choice++)
+                        {
+                            var letter = ((char)('A' + choice)).ToString();
+                            <option value="@letter" @(question.CorrectAnswer == letter ? "selected" : "")>@letter</option>
+                        }
+                    </select>
+                </label>
+                <label class="dash-field">Explanation
+                    <textarea name="explanations" rows="2" maxlength="1000">@question.Explanation</textarea>
+                </label>
+            </section>
+        }
+        <button class="btn" type="submit">Save selected questions</button>
+    }
+</main>

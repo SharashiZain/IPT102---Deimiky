@@ -1,0 +1,137 @@
+﻿@model MathPlayground.Data.ScoresViewModel
+@{
+    ViewBag.Title = "Record scores";
+    var selected = Model.Quizzes.Where(z => Model.SelectedIds.Contains(z.Id)).ToList();
+}
+
+@section Styles {
+    <link href="~/Content/dashboard.css" rel="stylesheet" />
+    <link href="~/Content/assessments.css" rel="stylesheet" />
+    <link href="~/Content/material.css" rel="stylesheet" />
+}
+
+<header class="page-bar">
+    <a class="back-link" href="@Url.Action("Index", "Quiz")">Back to list</a>
+    <h1 class="page-title">Record scores</h1>
+</header>
+
+<main class="dash">
+
+    @if (TempData["Error"] != null)
+    {
+        <p class="dash-note" role="alert" style="color:#b00020;font-weight:bold">@TempData["Error"]</p>
+    }
+    @if (TempData["Success"] != null)
+    {
+        <p class="dash-note" role="status" style="color:#0b5b48;font-weight:bold">@TempData["Success"]</p>
+    }
+
+    <section>
+        <h2>1. Choose the assessments</h2>
+        <p class="dash-note">Tick one or more assessments that the students took.</p>
+
+        @if (!Model.Quizzes.Any())
+        {
+            <p class="dash-note">You have no assessments with questions yet. <a href="@Url.Action("Index", "Quiz")">Create one first.</a></p>
+        }
+        else
+        {
+            using (Html.BeginForm("Scores", "Quiz", FormMethod.Get))
+            {
+                foreach (var z in Model.Quizzes)
+                {
+                    <label class="dash-field">
+                        <input type="checkbox" name="ids" value="@z.Id" @(Model.SelectedIds.Contains(z.Id) ? "checked" : "")>
+                        @z.Title (@z.Course, @z.QuestionCount questions)
+                    </label>
+                }
+                <button class="btn btn--plain" type="submit">Show score sheet</button>
+            }
+        }
+    </section>
+
+    @if (selected.Any())
+    {
+        <section>
+            <h2>2. Type the scores</h2>
+            <p class="dash-note">Passing score is 75%. Leave a box empty if a student didn't take that assessment. Passing gives a "Passed" achievement, and a perfect score gives a "Perfect score" achievement.</p>
+
+            @if (!Model.Students.Any())
+            {
+                <p class="dash-note">No students yet. Add students on your dashboard first.</p>
+            }
+            else
+            {
+                using (Html.BeginForm("SaveScores", "Quiz", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    foreach (var z in selected)
+                    {
+                        <input type="hidden" name="ids" value="@z.Id" />
+                    }
+
+                    <div class="table-wrap">
+                        <table class="roster">
+                            <thead>
+                                <tr>
+                                    <th>Child or student</th>
+                                    @foreach (var z in selected)
+                                    {
+                                        <th>@z.Title (out of @z.QuestionCount)</th>
+                                    }
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var s in Model.Students)
+                                {
+                                    <tr>
+                                        <td>@s.Name</td>
+                                        @foreach (var z in selected)
+                                        {
+                                            <td>
+                                                <input type="number" name="score_@(s.Id)_@(z.Id)" min="0" max="@z.QuestionCount">
+                                            </td>
+                                        }
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <button class="btn" type="submit">Save scores</button>
+                }
+            }
+        </section>
+    }
+
+    <section>
+        <h2>Recent results</h2>
+
+        @if (!Model.Results.Any())
+        {
+            <p class="dash-note">No scores recorded yet.</p>
+        }
+        else
+        {
+            <div class="table-wrap">
+                <table class="roster">
+                    <thead>
+                        <tr><th>Child or student</th><th>Assessment</th><th>Score</th><th>Date</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var r in Model.Results)
+                        {
+                            <tr>
+                                <td>@r.StudentName</td>
+                                <td>@r.Assessment</td>
+                                <td>@r.Score / @r.Total</td>
+                                <td>@r.TakenAt.ToString("MMM d")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+
+</main>

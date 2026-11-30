@@ -1,0 +1,38 @@
+@model MathPlayground.Models.ParentDashboardViewModel
+@{
+    ViewBag.Title = "Parent Dashboard";
+}
+@section Styles { <link href="~/Content/dashboard.css" rel="stylesheet" /> }
+<header class="page-bar"><h1 class="page-title">Parent Dashboard</h1></header>
+<main class="dash">
+<section>
+<div class="roster-heading">
+    <div>
+        <h2>Children roster</h2>
+        <p class="dash-note">Your children and their learning progress. · @Model.Children.Count child(ren)</p>
+    </div>
+    <div class="roster-actions">
+        <a class="btn btn--plain" href="@Url.Action("ManageChildren", "Home")">Manage children</a>
+    </div>
+</div>
+<div class="table-wrap">
+<table class="roster">
+<thead><tr><th>Name</th><th>Age</th><th>Assessments</th><th>Achievements</th><th>Difficulty</th></tr></thead>
+<tbody>
+@foreach (var child in Model.Children) {
+<tr><td><strong>@child.Name</strong></td><td>@(child.Age.HasValue ? child.Age.ToString() : "Not set")</td><td>@child.Scores.Count</td><td>@child.AchievementCount</td><td>@child.Difficulty</td></tr>
+}
+</tbody>
+</table>
+</div>
+</section>
+<section>
+<h2>Children achievement overview</h2>
+<div class="stat-grid">
+    <div class="stat"><span class="stat-value">@Model.Children.Count</span><span class="stat-label">Children</span></div>
+    <div class="stat"><span class="stat-value">@Model.AchievementCount</span><span class="stat-label">Achievements</span></div>
+    <div class="stat"><span class="stat-value">@Model.AverageScore%</span><span class="stat-label">Average score</span></div>
+</div>
+</section>
+<section><h2>Materials and lessons</h2><div class="dash-links"><a class="hero-link dash-link dash-link--material" href="@Url.Action("AddMaterial", "Home")"><span class="dash-link-title">Add Material</span><span class="dash-link-note">YouTube links, PPT and Word files</span></a><a class="hero-link dash-link dash-link--hub" href="@Url.Action("LearningHub", "Home")"><span class="dash-link-title">Enter Learning Hub</span><span class="dash-link-note">Courses, assessments and achievements</span></a></div></section>
+</main>

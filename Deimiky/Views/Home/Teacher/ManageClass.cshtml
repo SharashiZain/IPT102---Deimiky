@@ -1,0 +1,86 @@
+@model MathPlayground.Models.TeacherDashboardViewModel
+@{
+    ViewBag.Title = "Manage class roster";
+}
+@section Styles { <link href="~/Content/dashboard.css" rel="stylesheet" /> }
+<header class="page-bar"><a class="back-link" href="@Url.Action("TeacherDashboard", "Home")">Back</a><h1 class="page-title">Manage class roster</h1></header>
+<main class="dash">
+    <section>
+        <h2>Manage every student</h2>
+        <p class="dash-note">Edit the name, age, or difficulty for each student in @(Model.ClassName ?? "your class").</p>
+        <div class="manage-filters">
+            <label>Search by name <input id="studentSearch" type="search" placeholder="Type a name" /></label>
+            <label>Filter by age <select id="studentAgeFilter"><option value="">All ages</option></select></label>
+        </div>
+        <div class="table-wrap">
+            <table class="roster manage-children-table">
+                <thead><tr><th>Name</th><th>Age</th><th>Difficulty</th><th>Achievements</th></tr></thead>
+                <tbody>
+                    @foreach (var student in Model.Students)
+                    {
+                        <tr class="child-row" tabindex="0" data-name="@student.Name.ToLowerInvariant()" data-age="@(student.Age.HasValue ? student.Age.Value.ToString() : "")">
+                            <td><strong>@student.Name</strong><span class="row-hint">Click to edit</span></td>
+                            <td>@(student.Age.HasValue ? student.Age.ToString() : "Not set")</td>
+                            <td>@student.Difficulty</td>
+                            <td>@student.AchievementCount</td>
+                        </tr>
+                        <tr class="child-edit-row" hidden>
+                            <td colspan="4">
+                                <form class="student-edit-card" method="post" action="@Url.Action("UpdateStudent", "Home")">
+                                    <input type="hidden" name="id" value="@student.Id" />
+                                    <input type="hidden" name="returnToManage" value="true" />
+                                    <label>Name <input type="text" name="name" value="@student.Name" required /></label>
+                                    <label>Age <input type="number" name="age" value="@student.Age" min="3" max="9" /></label>
+                                    <label>Difficulty <select name="difficulty"><option selected="@(student.Difficulty == "Easy")">Easy</option><option selected="@(student.Difficulty == "Medium")">Medium</option><option selected="@(student.Difficulty == "Hard")">Hard</option></select></label>
+                                    <button class="btn btn--plain" type="submit">Save changes</button>
+                                    <button class="btn btn--plain" type="submit" formaction="@Url.Action("DeleteStudent", "Home")" name="returnToManage" value="true" onclick="return confirm('Remove this student?');">Remove</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <p id="noStudentsMatch" class="dash-note" hidden>No students match your search.</p>
+        <p><a class="btn btn--plain" href="@Url.Action("AddStudent", "Home")">+ Add student</a></p>
+    </section>
+</main>
+<script>
+    (function () {
+        var search = document.getElementById('studentSearch');
+        var ageFilter = document.getElementById('studentAgeFilter');
+        var emptyMessage = document.getElementById('noStudentsMatch');
+        var rows = Array.prototype.slice.call(document.querySelectorAll('.child-row'));
+
+        rows.forEach(function (row) {
+            var age = row.getAttribute('data-age');
+            if (age && !Array.prototype.some.call(ageFilter.options, function (option) { return option.value === age; })) {
+                ageFilter.add(new Option(age, age));
+            }
+            row.addEventListener('click', toggleEdit);
+            row.addEventListener('keydown', function (event) {
+                if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggleEdit.call(row); }
+            });
+        });
+
+        function toggleEdit() {
+            this.nextElementSibling.hidden = !this.nextElementSibling.hidden;
+        }
+
+        function filterRows() {
+            var term = search.value.toLowerCase();
+            var age = ageFilter.value;
+            var visible = 0;
+            rows.forEach(function (row) {
+                var match = row.getAttribute('data-name').indexOf(term) >= 0 && (!age || row.getAttribute('data-age') === age);
+                row.hidden = !match;
+                if (!match) row.nextElementSibling.hidden = true;
+                if (match) visible++;
+            });
+            emptyMessage.hidden = visible !== 0;
+        }
+
+        search.addEventListener('input', filterRows);
+        ageFilter.addEventListener('change', filterRows);
+    }());
+</script>

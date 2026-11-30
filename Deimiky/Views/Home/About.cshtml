@@ -1,0 +1,105 @@
+﻿@{
+    ViewBag.Title = "About Us";
+}
+
+@section Styles {
+    <link href="~/Content/about.css" rel="stylesheet" />
+}
+
+<!-- ===== TOP BAR ===== -->
+<header class="page-bar">
+    <a class="back-link" href="javascript:history.back()">Back</a>
+    <h1 class="page-title">About Us</h1>
+</header>
+
+<!-- Every .story is one picture + one text block.
+     .story--flip puts the picture on the right instead of the left. -->
+<main>
+
+    <!-- Member 1 -->
+    <section class="story">
+        <div class="story-media"><img src="~/Content/images/member-1.jpg" alt="Photo of Member 1"></div>
+        <div class="story-text">
+            <h2>Member name</h2>
+            <p class="story-role">Role</p>
+            <p class="story-desc">Write a short description about this member here.</p>
+        </div>
+    </section>
+
+    <!-- Member 2 -->
+    <section class="story story--flip">
+        <div class="story-media"><img src="~/Content/images/member-2.jpg" alt="Photo of Member 2"></div>
+        <div class="story-text">
+            <h2>Member name</h2>
+            <p class="story-role">Role</p>
+            <p class="story-desc">Write a short description about this member here.</p>
+        </div>
+    </section>
+
+    <!-- Member 3 -->
+    <section class="story">
+        <div class="story-media"><img src="~/Content/images/member-3.jpg" alt="Photo of Member 3"></div>
+        <div class="story-text">
+            <h2>Member name</h2>
+            <p class="story-role">Role</p>
+            <p class="story-desc">Write a short description about this member here.</p>
+        </div>
+    </section>
+
+    <!-- Member 4 -->
+    <section class="story story--flip">
+        <div class="story-media"><img src="~/Content/images/member-4.jpg" alt="Photo of Member 4"></div>
+        <div class="story-text">
+            <h2>Member name</h2>
+            <p class="story-role">Role</p>
+            <p class="story-desc">Write a short description about this member here.</p>
+        </div>
+    </section>
+
+    <!-- Member 5 -->
+    <section class="story">
+        <div class="story-media"><img src="~/Content/images/member-5.jpg" alt="Photo of Member 5"></div>
+        <div class="story-text">
+            <h2>Member name</h2>
+            <p class="story-role">Role</p>
+            <p class="story-desc">Write a short description about this member here.</p>
+        </div>
+    </section>
+
+    <!-- Member 6 -->
+    <section class="story story--flip">
+        <div class="story-media"><img src="~/Content/images/member-6.jpg" alt="Photo of Member 6"></div>
+        <div class="story-text">
+            <h2>Member name</h2>
+            <p class="story-role">Role</p>
+            <p class="story-desc">Write a short description about this member here.</p>
+        </div>
+    </section>
+
+    <!-- Member 7 -->
+    <section class="story">
+        <div class="story-media"><img src="~/Content/images/member-7.jpg" alt="Photo of Member 7"></div>
+        <div class="story-text">
+            <h2>Member name</h2>
+            <p class="story-role">Role</p>
+            <p class="story-desc">Write a short description about this member here.</p>
+        </div>
+    </section>
+
+    <!-- Section 8: the whole team + what the website is about + two buttons -->
+    <section class="story story--flip">
+        <div class="story-media"><img src="~/Content/images/team.jpg" alt="Photo of the whole team"></div>
+        <div class="story-text">
+            <h2>Our team</h2>
+            <p class="story-role">Group project</p>
+            <p class="story-desc">Math Playground helps young learners practice numbers, shapes, counting and simple math. We made it as a group project, one small lesson at a time.</p>
+            <div class="btn-row">
+                <a class="btn" href="@Url.Action("Index", "Home")">Learn with us</a>
+                <a class="btn btn--plain" href="@Url.Action("References", "Home")">See our references</a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+@Html.Partial("_Footer")

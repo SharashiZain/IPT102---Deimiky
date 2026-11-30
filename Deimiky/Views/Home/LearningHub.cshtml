@@ -1,0 +1,68 @@
+﻿@{
+    ViewBag.Title = "Learning Hub";
+}
+
+@section Styles {
+    <link href="~/Content/hub.css" rel="stylesheet" />
+}
+
+<!-- ===== TOP BAR (later this back link can go to the Parent or Teacher dashboard) ===== -->
+<header class="page-bar">
+    <a class="back-link" href="javascript:history.back()">Back</a>
+    <h1 class="page-title">Learning Hub</h1>
+</header>
+
+<main class="hub">
+
+    <p class="hub-intro">Pick a course to show to the children, or open the assessments and achievements.</p>
+
+    <!-- ===== COURSES: each card is a link to its course page ===== -->
+    <section>
+        <h2>Courses</h2>
+
+        <div class="topic-grid hub-courses">
+            <a class="topic-card" href="@Url.Action("Course", "Home", new { name = "Reading" })">
+                <img src="~/Content/images/reading.png" alt="">
+                <span>Reading</span>
+            </a>
+
+            <a class="topic-card" href="@Url.Action("Course", "Home", new { name = "Numbers" })">
+                <img src="~/Content/images/numbers.png" alt="">
+                <span>Numbers</span>
+            </a>
+
+            <a class="topic-card" href="@Url.Action("Course", "Home", new { name = "Counting" })">
+                <img src="~/Content/images/counting.png" alt="">
+                <span>Counting</span>
+            </a>
+
+            <a class="topic-card" href="@Url.Action("Course", "Home", new { name = "Shapes" })">
+                <img src="~/Content/images/shapes.png" alt="">
+                <span>Shapes</span>
+            </a>
+
+            <a class="topic-card" href="@Url.Action("Course", "Home", new { name = "Basic Calculation" })">
+                <img src="~/Content/images/operations.png" alt="">
+                <span>Basic Calculation</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- ===== ASSESSMENTS AND ACHIEVEMENTS ===== -->
+    <section>
+        <h2>Assessments and achievements</h2>
+
+        <div class="hub-links">
+            <a class="hero-link hub-link hub-link--assess" href="@Url.Action("Assessments", "Home")">
+                <span class="hub-link-title">Assessments</span>
+                <span class="hub-link-note">Midterm 1, Midterm 2 and Finals</span>
+            </a>
+
+            <a class="hero-link hub-link hub-link--awards" href="@Url.Action("Achievements", "Home")">
+                <span class="hub-link-title">Achievements</span>
+                <span class="hub-link-note">Certificates and awards</span>
+            </a>
+        </div>
+    </section>
+
+</main>

@@ -1,0 +1,316 @@
+﻿/* dashboard.css: Parent and Teacher dashboards. Uses the top bar and .btn from shared.css */
+
+.dash {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 2rem 2rem 4rem;
+}
+
+.manage-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.manage-filters label,
+.student-edit-card label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-weight: 600;
+}
+
+.manage-filters input,
+.manage-filters select,
+.student-edit-card input,
+.student-edit-card select {
+    padding: 0.6rem 0.75rem;
+    border: var(--border);
+    border-radius: 0.4rem;
+    font: inherit;
+}
+
+.child-row {
+    cursor: pointer;
+}
+
+.child-row:hover,
+.child-row:focus {
+    background: var(--sky);
+    outline: none;
+}
+
+.row-hint {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 400;
+}
+
+.child-edit-row td {
+    background: var(--sky);
+}
+
+.student-edit-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1rem;
+    padding: 0.5rem;
+}
+
+.student-edit-card .btn {
+    border: var(--border);
+}
+
+    .dash h2 {
+        margin: 0 0 0.5rem;
+        font-size: 2rem;
+    }
+
+    .dash h3 {
+        margin: 0 0 1rem;
+        font-size: 1.4rem;
+    }
+
+    .dash section + section {
+        margin-top: 3rem;
+    }
+
+.dash-note {
+    margin: 0 0 1.5rem;
+    font-size: 1.15rem;
+}
+
+.class-manage-button {
+    float: right;
+    margin-top: -3.2rem;
+}
+
+/* ===== Form controls ===== */
+.dash-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-weight: 600;
+}
+
+.dash select {
+    padding: 0.5rem 0.7rem;
+    background: var(--white);
+    border: 0.15rem solid var(--navy);
+    border-radius: 0.6rem;
+    color: inherit;
+    font: inherit;
+    font-weight: 400;
+}
+
+/* ===== Parent: children cards ===== */
+.child-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1.5rem;
+}
+
+.child-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    background: var(--white);
+    border: var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+    .child-card h3 {
+        margin: 0;
+    }
+
+.child-avatar {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    background: var(--sun);
+    border: 0.15rem solid var(--navy);
+    border-radius: 50%;
+    color: #000;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.child-card:nth-child(2) .child-avatar {
+    background: var(--tomato);
+}
+
+.child-card:nth-child(3) .child-avatar {
+    background: var(--grass);
+}
+
+.child-card--add {
+    align-items: center;
+    justify-content: center;
+    min-height: 14rem;
+    background: transparent;
+    border-style: dashed;
+    box-shadow: none;
+    color: inherit;
+    font: inherit;
+    font-size: 1.25rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+    .child-card--add:hover {
+        background: var(--white);
+    }
+
+/* ===== Teacher: roster table ===== */
+.table-wrap {
+    margin-bottom: 1.5rem;
+    overflow-x: auto;
+    background: var(--white);
+    border: var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.roster {
+    width: 100%;
+    min-width: 40rem;
+    border-collapse: collapse;
+}
+
+    .roster th,
+    .roster td {
+        padding: 0.8rem 1rem;
+        text-align: left;
+        border-bottom: 0.1rem solid var(--sky);
+    }
+
+    .roster th {
+        background: var(--sky);
+        font-weight: 700;
+    }
+
+    .roster tr:last-child td {
+        border-bottom: 0;
+    }
+
+.roster-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.roster-heading .dash-note {
+    margin-bottom: 0;
+}
+
+.roster-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    flex: none;
+}
+
+@media (max-width: 700px) {
+    .roster-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* ===== Teacher: overview ===== */
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat {
+    padding: 1.25rem;
+    background: var(--white);
+    border: var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.stat-value {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.stat-label {
+    font-size: 1.1rem;
+}
+
+.progress-row {
+    display: grid;
+    grid-template-columns: 10rem 1fr 3rem;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.bar {
+    height: 0.8rem;
+    overflow: hidden;
+    background: var(--white);
+    border: 0.15rem solid var(--navy);
+    border-radius: 999px;
+}
+
+.bar-fill {
+    display: block;
+    width: var(--progress, 0%);
+    height: 100%;
+    background: var(--grass);
+}
+
+/* ===== Link boxes (both dashboards) ===== */
+.dash-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1.5rem;
+}
+
+.dash-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-height: 9rem;
+    padding: 1.25rem;
+    border: var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.dash-link-note {
+    font-size: 1.1rem;
+    font-weight: 400;
+}
+
+.dash-link--material {
+    background: var(--grass);
+}
+
+.dash-link--hub {
+    background: var(--violet);
+    color: var(--white);
+}
+
+@media (max-width: 600px) {
+    .progress-row {
+        grid-template-columns: 7rem 1fr 3rem;
+    }
+}

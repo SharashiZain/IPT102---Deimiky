@@ -1,0 +1,101 @@
+﻿@model List<MathPlayground.Data.Quiz>
+@{
+    ViewBag.Title = "Assessments";
+    string[] courses = { "Reading", "Numbers", "Counting", "Shapes", "Basic Calculation" };
+}
+
+@section Styles {
+    <link href="~/Content/dashboard.css" rel="stylesheet" />
+    <link href="~/Content/material.css" rel="stylesheet" />
+}
+
+<header class="page-bar">
+    <a class="back-link" href="javascript:history.back()">Back</a>
+    <h1 class="page-title">Assessments</h1>
+</header>
+
+<main class="dash">
+
+    @if (TempData["Error"] != null)
+    {
+        <p class="dash-note" role="alert" style="color:#b00020;font-weight:bold">@TempData["Error"]</p>
+    }
+    @if (TempData["Success"] != null)
+    {
+        <p class="dash-note" role="status" style="color:#0b5b48;font-weight:bold">@TempData["Success"]</p>
+    }
+    <p>
+        <a class="btn" href="@Url.Action("Scores", "Quiz")">Record scores</a>
+        <a class="btn" href="@Url.Action("Upload", "Quiz")">Generate from a lesson file</a>
+    </p>
+
+    <section>
+        <h2>Create an assessment</h2>
+        <p class="dash-note">Give it a title and a course, then add your questions on the next page.</p>
+
+        @using (Html.BeginForm("Create", "Quiz", FormMethod.Post, new { @class = "material-form" }))
+        {
+            @Html.AntiForgeryToken()
+
+            <label class="dash-field">
+                Title
+                <input type="text" name="title" required maxlength="150">
+            </label>
+
+            <label class="dash-field">
+                Description (optional)
+                <textarea name="description" rows="2" maxlength="500"></textarea>
+            </label>
+
+            <label class="dash-field">
+                Course
+                <select name="course">
+                    <option>All courses</option>
+                    @foreach (var c in courses)
+                    {
+                        <option>@c</option>
+                    }
+                </select>
+            </label>
+
+            <button class="btn" type="submit">Create and add questions</button>
+        }
+    </section>
+
+    <section>
+        <h2>Your assessments</h2>
+
+        @if (!Model.Any())
+        {
+            <p class="dash-note">No assessments yet. Create your first one above.</p>
+        }
+        else
+        {
+            <ul class="material-list">
+                @foreach (var z in Model)
+                {
+                    <li class="material">
+                        <span class="material-type material-type--ppt">Quiz</span>
+                        <span class="material-info">
+                            <span class="material-title">@z.Title</span>
+                            <span class="material-meta">@z.Course · @z.QuestionCount question@(z.QuestionCount == 1 ? "" : "s")</span>
+                        </span>
+
+                        <a class="btn btn--plain" href="@Url.Action("Present", "Quiz", new { id = z.Id })">Show on screen</a>
+                        <a class="btn btn--plain" href="@Url.Action("Edit", "Quiz", new { id = z.Id })">Edit</a>
+
+                        @using (Html.BeginForm("Delete", "Quiz", new { id = z.Id }, FormMethod.Post, new { style = "display:inline" }))
+                        {
+                            @Html.AntiForgeryToken()
+                            <button class="btn btn--plain" type="submit"
+                                    onclick="return confirm('Delete this assessment and all its questions?');">
+                                Delete
+                            </button>
+                        }
+                    </li>
+                }
+            </ul>
+        }
+    </section>
+
+</main>

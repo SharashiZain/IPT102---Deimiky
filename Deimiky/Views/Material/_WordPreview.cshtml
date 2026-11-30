@@ -1,0 +1,8 @@
+@model System.Collections.Generic.List<MathPlayground.Data.MaterialPreviewSection>
+
+<article class="material-viewer__card">
+    @foreach (var previewPart in Model)
+    {
+        <p class="material-viewer__text">@previewPart.Text</p>
+    }
+</article>

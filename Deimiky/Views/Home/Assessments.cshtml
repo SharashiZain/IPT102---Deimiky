@@ -1,0 +1,174 @@
+﻿@{
+    ViewBag.Title = "Assessments";
+}
+
+@section Styles {
+    <link href="~/Content/dashboard.css" rel="stylesheet" />
+    <link href="~/Content/assessments.css" rel="stylesheet" />
+}
+
+<!-- Later this back link can go to the Learning Hub -->
+<header class="page-bar">
+    <a class="back-link" href="javascript:history.back()">Back</a>
+    <h1 class="page-title">Assessments</h1>
+</header>
+
+<main class="dash">
+
+    <!-- ===== QUESTIONS ===== -->
+    <section class="questions-section">
+        <h2>Assessment questions</h2>
+        <p class="dash-note">Show the questions on screen or print them (Ctrl+P). Students answer on a paper answer sheet.</p>
+
+        <div class="hub-links">
+            <a class="hero-link hub-link" href="#assessment-list">Assessment list</a>
+            <a class="hero-link hub-link" href="#create-assessment">Create an assessment</a>
+        </div>
+
+        <!-- Radios and panels must stay in this order: the CSS shows the panel that matches the checked radio -->
+        <div class="tabs">
+            <input type="radio" name="assessment" id="tab-m1" checked>
+            <label class="tab-card" for="tab-m1">
+                <span class="tab-card-title">Midterm 1</span>
+                <span class="tab-card-note">First half of the lessons</span>
+            </label>
+
+            <input type="radio" name="assessment" id="tab-m2">
+            <label class="tab-card" for="tab-m2">
+                <span class="tab-card-title">Midterm 2</span>
+                <span class="tab-card-note">Second half of the lessons</span>
+            </label>
+
+            <input type="radio" name="assessment" id="tab-finals">
+            <label class="tab-card" for="tab-finals">
+                <span class="tab-card-title">Finals</span>
+                <span class="tab-card-note">All the lessons</span>
+            </label>
+
+            <!-- Sample questions -->
+            <div class="tab-panel tab-panel--m1">
+                <ul class="question-list">
+                    <li class="question">
+                        <p class="question-text"><span class="question-number">1</span>What number comes after 7?</p>
+                        <ul class="choices">
+                            <li><strong>A.</strong> 6</li>
+                            <li><strong>B.</strong> 8</li>
+                            <li><strong>C.</strong> 9</li>
+                            <li><strong>D.</strong> 10</li>
+                        </ul>
+                    </li>
+                    <li class="question">
+                        <p class="question-text"><span class="question-number">2</span>Which word starts with the letter B?</p>
+                        <ul class="choices">
+                            <li><strong>A.</strong> Apple</li>
+                            <li><strong>B.</strong> Ball</li>
+                            <li><strong>C.</strong> Cat</li>
+                            <li><strong>D.</strong> Dog</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="tab-panel tab-panel--m2">
+                <ul class="question-list">
+                    <li class="question">
+                        <p class="question-text"><span class="question-number">1</span>Which shape has 3 sides?</p>
+                        <ul class="choices">
+                            <li><strong>A.</strong> Circle</li>
+                            <li><strong>B.</strong> Square</li>
+                            <li><strong>C.</strong> Triangle</li>
+                            <li><strong>D.</strong> Star</li>
+                        </ul>
+                    </li>
+                    <li class="question">
+                        <p class="question-text"><span class="question-number">2</span>What is 3 + 2?</p>
+                        <ul class="choices">
+                            <li><strong>A.</strong> 4</li>
+                            <li><strong>B.</strong> 5</li>
+                            <li><strong>C.</strong> 6</li>
+                            <li><strong>D.</strong> 7</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="tab-panel tab-panel--finals">
+                <ul class="question-list">
+                    <li class="question">
+                        <p class="question-text"><span class="question-number">1</span>How many dots are in 4 + 3?</p>
+                        <ul class="choices">
+                            <li><strong>A.</strong> 6</li>
+                            <li><strong>B.</strong> 7</li>
+                            <li><strong>C.</strong> 8</li>
+                            <li><strong>D.</strong> 9</li>
+                        </ul>
+                    </li>
+                    <li class="question">
+                        <p class="question-text"><span class="question-number">2</span>Which shape is round with no corners?</p>
+                        <ul class="choices">
+                            <li><strong>A.</strong> Circle</li>
+                            <li><strong>B.</strong> Square</li>
+                            <li><strong>C.</strong> Triangle</li>
+                            <li><strong>D.</strong> Rectangle</li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="panel-actions">
+                    <button class="btn btn--plain" type="button">Edit Finals questions</button>
+                    <span class="panel-note">You can change the Finals. The two midterms are fixed.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== RECORD SCORES ===== -->
+    <section class="record-section" id="assessment-list">
+        <h2>Record scores</h2>
+        <p class="dash-note">After the answer sheets are checked, type in each student's score.</p>
+
+        <!-- The backend will handle this form later -->
+        <form class="record-form" method="post">
+            <div class="record-row">
+                <label class="dash-field">
+                    Child or student
+                    <select name="student"><option>Student 1</option><option>Student 2</option></select>
+                </label>
+                <label class="dash-field">
+                    Assessment
+                    <select name="assessment"><option>Midterm 1</option><option>Midterm 2</option><option>Finals</option></select>
+                </label>
+                <label class="dash-field">
+                    Score
+                    <input type="number" name="score" min="0" required>
+                </label>
+                <label class="dash-field">
+                    Out of
+                    <input type="number" name="total" min="1" value="20" required>
+                </label>
+            </div>
+            <button class="btn" type="submit">Save score</button>
+        </form>
+
+        <h3 class="recent-title">Recent scores</h3>
+        <!-- Sample data -->
+        <div class="table-wrap">
+            <table class="roster">
+                <thead>
+                    <tr><th>Child or student</th><th>Assessment</th><th>Score</th><th>Date</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Student 1</td><td>Midterm 1</td><td>18 / 20</td><td>Nov 20</td></tr>
+                    <tr><td>Student 2</td><td>Midterm 1</td><td>14 / 20</td><td>Nov 20</td></tr>
+                    <tr><td>Student 1</td><td>Midterm 2</td><td>16 / 20</td><td>Nov 24</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="create-assessment">
+        <h2>Create an assessment</h2>
+        <p class="dash-note">Create a new assessment from the question sets above, then record student scores below.</p>
+        <button class="btn" type="button" onclick="document.querySelector('.record-section').scrollIntoView()">Use selected assessment</button>
+    </section>
+
+</main>

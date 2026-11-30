@@ -1,0 +1,6 @@
+@{
+    ViewBag.Title = "Add child";
+}
+@section Styles { <link href="~/Content/dashboard.css" rel="stylesheet" /> }
+<header class="page-bar"><a class="back-link" href="javascript:history.back()">Back</a><h1 class="page-title">Add child</h1></header>
+<main class="dash"><section><h2>Add a child</h2><p class="dash-note">Add a child to your parent account.</p>@Html.ValidationSummary(true, "")<form method="post"><label class="dash-field">Child name<input type="text" name="name" required /></label><label class="dash-field">Age<input type="number" name="age" min="3" max="9" /></label><button class="btn" type="submit">Save child</button></form></section></main>

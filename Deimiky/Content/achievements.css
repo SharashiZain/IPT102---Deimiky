@@ -1,0 +1,182 @@
+﻿/* achievements.css: Achievements and Certificate pages. Loads after dashboard.css (which gives .dash, .dash-field, .table-wrap and .roster) */
+
+.cert-filter {
+    max-width: 20rem;
+    margin-bottom: 1.5rem;
+}
+
+.cert-grid,
+.award-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1.5rem;
+}
+
+.cert-card,
+.award-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 1.25rem;
+    background: var(--white);
+    border: var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+    .cert-card h3,
+    .award-title {
+        margin: 0;
+        font-size: 1.4rem;
+    }
+
+.cert-medal,
+.award-medal {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    background: var(--sun);
+    border: 0.15rem solid var(--navy);
+    border-radius: 50%;
+    color: #000;
+    font-size: 1.6rem;
+}
+
+/* medal colors repeat every 4 cards */
+.cert-card:nth-child(4n + 2) .cert-medal,
+.award-card:nth-child(4n + 2) .award-medal {
+    background: var(--tomato);
+}
+
+.cert-card:nth-child(4n + 3) .cert-medal,
+.award-card:nth-child(4n + 3) .award-medal {
+    background: var(--grass);
+}
+
+.cert-card:nth-child(4n) .cert-medal,
+.award-card:nth-child(4n) .award-medal {
+    background: var(--violet);
+}
+
+.cert-status {
+    margin: 0 0 0.5rem;
+    font-size: 1.05rem;
+}
+
+.cert-card--earned .cert-status {
+    font-weight: 600;
+}
+
+/* locked certificates: dashed, flat and gray */
+.cert-card.cert-card--locked {
+    border-style: dashed;
+    box-shadow: none;
+}
+
+    .cert-card.cert-card--locked .cert-medal {
+        background: var(--sky);
+        color: var(--navy);
+    }
+
+.btn:disabled {
+    opacity: 0.45;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+.award-group {
+    margin-top: 2rem;
+}
+
+.award-name {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.award-note {
+    margin: 0;
+}
+
+/* ===== Printable certificate ===== */
+.certificate {
+    max-width: 50rem;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    background: var(--white);
+    border: 0.6rem double var(--navy);
+    border-radius: var(--radius);
+    text-align: center;
+}
+
+    .certificate p {
+        margin: 0.5rem 0;
+        font-size: 1.3rem;
+    }
+
+.certificate-brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+}
+
+.certificate .certificate-title {
+    margin: 0.5rem 0 1.5rem;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.1;
+}
+
+.certificate .certificate-name {
+    margin: 1rem 0;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+}
+
+.certificate .certificate-course {
+    margin: 1rem 0 0;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 700;
+}
+
+.certificate-foot {
+    display: flex;
+    justify-content: space-around;
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+    .certificate-foot div {
+        width: 12rem;
+        font-size: 1.1rem;
+    }
+
+.sign-line {
+    display: block;
+    margin-bottom: 0.4rem;
+    border-bottom: 0.15rem solid var(--navy);
+}
+
+.print-hint {
+    margin-top: 1.5rem;
+    text-align: center;
+}
+
+/* ===== Printing: only the certificate ===== */
+@page {
+    size: landscape;
+}
+
+@media print {
+    .a11y-bar,
+    .presenter-strip,
+    .page-bar,
+    .print-hint {
+        display: none;
+    }
+
+    body {
+        padding: 0;
+    }
+}

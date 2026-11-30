@@ -1,0 +1,109 @@
+@{
+    ViewBag.Title = "Generate an assessment";
+    string[] courses = { "Reading", "Numbers", "Counting", "Shapes", "Basic Calculation" };
+}
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var form = document.getElementById('generate-assessment-form');
+            if (!form) return;
+
+            form.addEventListener('submit', function (event) {
+                event.preventDefault();
+                if (window.localStorage.getItem('assessmentGenerationJobId')) {
+                    window.showAssessmentGenerationToast('A lesson is already being processed. You can continue using the website.', 15, 'generating');
+                    window.pollAssessmentGeneration();
+                    return;
+                }
+                var button = form.querySelector('button[type="submit"]');
+                button.disabled = true;
+                button.textContent = 'Starting…';
+                window.showAssessmentGenerationToast('Uploading your lesson…', 0, 'uploading');
+
+                var request = new XMLHttpRequest();
+                request.open('POST', form.action, true);
+                request.upload.onprogress = function (progressEvent) {
+                    if (progressEvent.lengthComputable) {
+                        var uploadProgress = Math.round(progressEvent.loaded / progressEvent.total * 20);
+                        window.showAssessmentGenerationToast('Uploading your lesson…', uploadProgress, 'uploading');
+                    }
+                };
+                request.onload = function () {
+                    var result;
+                    try {
+                        result = JSON.parse(request.responseText);
+                    } catch (error) {
+                        result = null;
+                    }
+                    if (request.status < 200 || request.status >= 300 || !result || !result.success) {
+                        button.disabled = false;
+                        button.textContent = 'Generate questions';
+                        window.showAssessmentGenerationToast(result && result.message ? result.message : 'Could not start generation. Please sign in and try again.', 0, 'failed');
+                        return;
+                    }
+
+                    window.localStorage.setItem('assessmentGenerationJobId', result.jobId);
+                    button.disabled = false;
+                    button.textContent = 'Generate questions';
+                    window.showAssessmentGenerationToast('Lesson received. Gemini is generating questions…', 25, 'generating');
+                    window.pollAssessmentGeneration();
+                };
+                request.onerror = function () {
+                    button.disabled = false;
+                    button.textContent = 'Generate questions';
+                    window.showAssessmentGenerationToast('Could not reach the server. Check your connection and try again.', 0, 'failed');
+                };
+                request.send(new FormData(form));
+            });
+        });
+    </script>
+}
+
+@section Styles {
+    <link href="~/Content/dashboard.css" rel="stylesheet" />
+    <link href="~/Content/material.css" rel="stylesheet" />
+}
+
+<header class="page-bar">
+    <a class="back-link" href="@Url.Action("Index", "Quiz")">Back to assessments</a>
+    <h1 class="page-title">Generate an assessment</h1>
+</header>
+
+<main class="dash">
+    @if (TempData["Error"] != null)
+    {
+        <p class="dash-note" role="alert" style="color:#b00020;font-weight:bold">@TempData["Error"]</p>
+    }
+    <section>
+        <h2>Upload a lesson</h2>
+        <p class="dash-note">Choose a .docx or .pptx file (less than 5 MB). Gemini will draft questions for you to review before saving.</p>
+        @using (Html.BeginForm("Generate", "Quiz", FormMethod.Post, new { enctype = "multipart/form-data", @class = "material-form", id = "generate-assessment-form" }))
+        {
+            @Html.AntiForgeryToken()
+            <label class="dash-field">Assessment title
+                <input type="text" name="title" required maxlength="150" />
+            </label>
+            <label class="dash-field">Course
+                <select name="course">
+                    <option>All courses</option>
+                    @foreach (var course in courses) { <option>@course</option> }
+                </select>
+            </label>
+            <label class="dash-field">Age range
+                <select name="ageRange" required>
+                    <option value="3 to 4">3 to 4</option>
+                    <option value="5 to 6">5 to 6</option>
+                    <option value="7 to 8">7 to 8</option>
+                </select>
+            </label>
+            <label class="dash-field">Number of questions
+                <input type="number" name="questionCount" min="1" max="20" value="5" required />
+            </label>
+            <label class="dash-field">Word or PowerPoint file
+                <input type="file" name="lessonFile" accept=".docx,.pptx" required />
+            </label>
+            <button class="btn" type="submit">Generate questions</button>
+        }
+    </section>
+</main>

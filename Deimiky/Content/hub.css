@@ -1,0 +1,129 @@
+﻿/* hub.css: loads after home.css, so it reuses .topic-card and .hero-link from there */
+
+/* ===== Top bar (same look as About Us and References) ===== */
+.page-bar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    height: 4rem;
+    padding: 0 1.5rem;
+    background: var(--navy);
+    border-bottom: 0.25rem solid var(--sun);
+}
+
+.back-link {
+    flex: none;
+    padding: 0.3rem 1rem;
+    border: 0.15rem solid var(--sun);
+    border-radius: 999px;
+    color: var(--sun);
+    font-weight: 600;
+}
+
+    .back-link:hover {
+        background: var(--sun);
+        color: var(--navy);
+    }
+
+.page-title {
+    margin: 0;
+    color: var(--white);
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+/* ===== Hub content ===== */
+.hub {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 2rem 2rem 4rem;
+}
+
+.hub-intro {
+    max-width: 40rem;
+    margin: 0 0 2rem;
+    font-size: 1.25rem;
+}
+
+.hub h2 {
+    margin: 0 0 1.5rem;
+    font-size: 2rem;
+}
+
+.hub section + section {
+    margin-top: 3rem;
+}
+
+/* five course cards in one row; they wrap on smaller screens */
+.topic-grid.hub-courses {
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+}
+
+.hub-courses .topic-card {
+    min-height: 13rem;
+}
+
+.hub-courses .topic-card img {
+    height: 9rem;
+    aspect-ratio: auto;
+    object-fit: cover;
+}
+
+.hub-courses .topic-card:nth-child(1) img,
+.hub-courses .topic-card:nth-child(5) img {
+    background: var(--sun);
+}
+
+.hub-courses .topic-card:nth-child(2) img {
+    background: var(--tomato);
+}
+
+.hub-courses .topic-card:nth-child(3) img {
+    background: var(--grass);
+}
+
+.hub-courses .topic-card:nth-child(4) img {
+    background: var(--violet);
+}
+
+/* two big link boxes */
+.hub-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1.5rem;
+}
+
+.hub-link {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-height: 9rem;
+    height: 9rem;
+    padding: 1.25rem;
+    border: 0.2rem solid var(--navy) !important;
+    border-radius: var(--radius) !important;
+    box-shadow: var(--shadow) !important;
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.hub-link-note {
+    font-size: 1.1rem;
+    font-weight: 400;
+}
+
+.hub-link--assess {
+    background: var(--sun) !important;
+    color: var(--navy) !important;
+}
+
+.hub-link--awards {
+    background: var(--tomato) !important;
+    color: var(--white) !important;
+}

@@ -1,0 +1,56 @@
+@model MathPlayground.Data.MaterialViewerViewModel
+@{
+    ViewBag.Title = Model.Title;
+}
+
+@section Styles {
+    <link href="~/Content/dashboard.css" rel="stylesheet" />
+    <link href="~/Content/material.css" rel="stylesheet" />
+    <style>
+        .material-viewer { max-width: 1000px; margin: 0 auto; }
+        .material-viewer__card { padding: 22px; border: 2px solid #1d2b4f; border-radius: 16px; background: #fff; box-shadow: 5px 6px 0 #1d2b4f; }
+        .material-viewer__video { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; background: #101828; }
+        .material-viewer__video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+        .material-viewer__document { padding: 18px 22px; margin: 16px 0; border: 1px solid #d7dfeb; border-radius: 10px; background: #fff; }
+        .material-viewer__document h2 { margin-top: 0; }
+        .material-viewer__text { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.7; }
+        .material-viewer__note { color: #53627a; }
+        @@media (max-width: 640px) {
+            .material-viewer__card { padding: 14px; }
+            .material-viewer__document { padding: 14px; }
+        }
+    </style>
+}
+
+<header class="page-bar">
+    <a class="back-link" href="@Model.BackUrl">@Model.BackText</a>
+    <h1 class="page-title">@Model.Title</h1>
+</header>
+
+<main class="dash material-viewer">
+    @if (!string.IsNullOrWhiteSpace(Model.Message))
+    {
+        <p class="dash-note" role="status">@Model.Message</p>
+    }
+    else if (!string.IsNullOrWhiteSpace(Model.YoutubeEmbedUrl))
+    {
+        <section class="material-viewer__card">
+            <h2>Watch video</h2>
+            <div class="material-viewer__video">
+                <iframe src="@Model.YoutubeEmbedUrl" title="@Model.Title" loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </section>
+    }
+    else if (Model.Type == "ppt" && Model.Sections != null && Model.Sections.Count > 0)
+    {
+        <p class="dash-note material-viewer__note">In-site text preview. Original Office layout, images, and animations may not be shown.</p>
+        @Html.Partial("_PowerPointPreview", Model.Sections)
+    }
+    else if (Model.Sections != null && Model.Sections.Count > 0)
+    {
+        <p class="dash-note material-viewer__note">In-site text preview. Original Office layout, images, and animations may not be shown.</p>
+        @Html.Partial("_WordPreview", Model.Sections)
+    }
+</main>

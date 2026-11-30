@@ -1,0 +1,67 @@
+﻿@model MathPlayground.Data.Quiz
+@{
+    ViewBag.Title = Model.Title;
+    int number = ViewBag.Number;
+    bool reveal = ViewBag.Reveal;
+    int total = Model.Questions.Count;
+    var question = Model.Questions[number - 1];
+}
+
+@section Styles {
+    <link href="~/Content/dashboard.css" rel="stylesheet" />
+    <link href="~/Content/assessments.css" rel="stylesheet" />
+}
+
+<header class="page-bar">
+    <a class="back-link" href="@Url.Action("Edit", "Quiz", new { id = Model.Id })">Back to editing</a>
+    <h1 class="page-title">@Model.Title</h1>
+</header>
+
+<main class="dash">
+    <section class="question" style="font-size:1.6rem">
+        <p class="dash-note">Question @number of @total</p>
+        <p class="question-text" style="font-size:2rem">@question.QuestionText</p>
+
+        @if (question.Type == "choice")
+        {
+            <ul class="choices" style="font-size:1.6rem">
+                @for (int i = 0; i < question.Choices.Count; i++)
+                {
+                    var c = question.Choices[i];
+                    <li style="@(reveal && c.IsCorrect ? "font-weight:bold;color:#0b5b48" : "")">
+                        <strong>@((char)('A' + i)).</strong> @c.ChoiceText
+                        @if (reveal && c.IsCorrect)
+                        {<span> ✓</span>}
+                    </li>
+                }
+            </ul>
+        }
+        else if (reveal)
+        {
+            <p style="font-weight:bold;color:#0b5b48">
+                Answer: @(string.IsNullOrEmpty(question.AnswerKey) ? "(no answer key)" : question.AnswerKey)
+            </p>
+        }
+
+        <div class="panel-actions">
+            @if (number > 1)
+            {
+                <a class="btn btn--plain" href="@Url.Action("Present", "Quiz", new { id = Model.Id, q = number - 1 })">Previous</a>
+            }
+
+            @if (!reveal)
+            {
+                <a class="btn" href="@Url.Action("Present", "Quiz", new { id = Model.Id, q = number, reveal = true })">Show answer</a>
+            }
+
+            @if (number < total)
+            {
+                <a class="btn btn--plain" href="@Url.Action("Present", "Quiz", new { id = Model.Id, q = number + 1 })">Next</a>
+            }
+            else
+            {
+                <a class="btn btn--plain" href="@Url.Action("Index", "Quiz")">Finish</a>
+            }
+        </div>
+    </section>
+</main>

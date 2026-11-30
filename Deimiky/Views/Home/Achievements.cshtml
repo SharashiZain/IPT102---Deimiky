@@ -1,0 +1,116 @@
+﻿@{
+    ViewBag.Title = "Achievements";
+}
+
+@section Styles {
+    <link href="~/Content/dashboard.css" rel="stylesheet" />
+    <link href="~/Content/achievements.css" rel="stylesheet" />
+}
+
+<header class="page-bar">
+    <a class="back-link" href="javascript:history.back()">Back</a>
+    <h1 class="page-title">Achievements</h1>
+</header>
+
+<main class="dash">
+
+    <!-- All names and numbers below are sample data -->
+    <!-- ===== COURSE CERTIFICATES ===== -->
+    <section>
+        <h2>Course certificates</h2>
+        <p class="dash-note">A course is complete when all 3 of its activities (assessments) are done.</p>
+
+        <label class="dash-field cert-filter">
+            Child or student
+            <select name="student"><option>Student 1</option><option>Student 2</option></select>
+        </label>
+
+        <div class="cert-grid">
+            <article class="cert-card cert-card--earned">
+                <div class="cert-medal" aria-hidden="true">★</div>
+                <h3>Reading</h3>
+                <p class="cert-status">Earned: 3 / 3 activities</p>
+                <a class="btn btn--plain" href="@Url.Action("Certificate", "Home")">View certificate</a>
+            </article>
+
+            <article class="cert-card cert-card--earned">
+                <div class="cert-medal" aria-hidden="true">★</div>
+                <h3>Numbers</h3>
+                <p class="cert-status">Earned: 3 / 3 activities</p>
+                <a class="btn btn--plain" href="@Url.Action("Certificate", "Home")">View certificate</a>
+            </article>
+
+            <article class="cert-card cert-card--locked">
+                <div class="cert-medal" aria-hidden="true">★</div>
+                <h3>Counting</h3>
+                <p class="cert-status">Not yet: 2 / 3 activities</p>
+                <button class="btn btn--plain" type="button" disabled>View certificate</button>
+            </article>
+
+            <article class="cert-card cert-card--locked">
+                <div class="cert-medal" aria-hidden="true">★</div>
+                <h3>Shapes</h3>
+                <p class="cert-status">Not yet: 1 / 3 activities</p>
+                <button class="btn btn--plain" type="button" disabled>View certificate</button>
+            </article>
+
+            <article class="cert-card cert-card--locked">
+                <div class="cert-medal" aria-hidden="true">★</div>
+                <h3>Basic Calculation</h3>
+                <p class="cert-status">Not yet: 0 / 3 activities</p>
+                <button class="btn btn--plain" type="button" disabled>View certificate</button>
+            </article>
+
+            <article class="cert-card cert-card--locked">
+                <div class="cert-medal" aria-hidden="true">★</div>
+                <h3>All courses</h3>
+                <p class="cert-status">Not yet: 2 / 5 courses</p>
+                <button class="btn btn--plain" type="button" disabled>View certificate</button>
+            </article>
+        </div>
+    </section>
+
+    <!-- ===== CLASS AWARDS ===== -->
+    <section>
+        <h2>Class awards</h2>
+
+        <h3>Best in Assessment</h3>
+        <div class="award-grid">
+            <article class="award-card">
+                <div class="award-medal" aria-hidden="true">★</div>
+                <h4 class="award-title">Midterm 1</h4>
+                <p class="award-name">Student 1</p>
+                <p class="award-note">18 / 20</p>
+            </article>
+            <article class="award-card">
+                <div class="award-medal" aria-hidden="true">★</div>
+                <h4 class="award-title">Midterm 2</h4>
+                <p class="award-name">Student 1</p>
+                <p class="award-note">16 / 20</p>
+            </article>
+            <article class="award-card">
+                <div class="award-medal" aria-hidden="true">★</div>
+                <h4 class="award-title">Finals</h4>
+                <p class="award-name">Student 2</p>
+                <p class="award-note">36 / 40</p>
+            </article>
+        </div>
+
+        <h3 class="award-group">Best in each course</h3>
+        <div class="table-wrap">
+            <table class="roster">
+                <thead>
+                    <tr><th>Course</th><th>Best in the course</th><th>Best in activities</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Reading</td><td>Student 1</td><td>Student 2</td></tr>
+                    <tr><td>Numbers</td><td>Student 2</td><td>Student 1</td></tr>
+                    <tr><td>Counting</td><td>Student 1</td><td>Student 1</td></tr>
+                    <tr><td>Shapes</td><td>Student 2</td><td>Student 2</td></tr>
+                    <tr><td>Basic Calculation</td><td>Student 1</td><td>Student 1</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>

@@ -1,0 +1,257 @@
+/* about.css: loads AFTER style.css. Used by about.html and, later, references.html */
+
+/* ===== Top bar ===== */
+.page-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  height: 4rem;
+  padding: 0 1.5rem;
+  background: var(--navy);
+  border-bottom: 0.25rem solid var(--sun);
+}
+
+.back-link {
+  flex: none;
+  padding: 0.3rem 1rem;
+  border: 0.15rem solid var(--sun);
+  border-radius: 999px;
+  color: var(--sun);
+  font-weight: 600;
+}
+
+.back-link:hover {
+  background: var(--sun);
+  color: var(--navy);
+}
+
+.page-title {
+  margin: 0;
+  color: var(--white);
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+/* ===== Picture + text sections ===== */
+.story {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  min-height: 20rem;
+  border-bottom: var(--border);
+}
+
+.story--flip {
+    display: grid;
+  grid-template-columns: 2fr 1fr;
+}
+
+/* each section gets its own accent color (repeats every 4) */
+.story:nth-of-type(4n + 1) { --accent: var(--sun); }
+.story:nth-of-type(4n + 2) { --accent: var(--tomato); }
+.story:nth-of-type(4n + 3) { --accent: var(--grass); }
+.story:nth-of-type(4n)     { --accent: var(--violet); }
+
+.story-media {
+  overflow: hidden;
+  background: var(--accent);      /* shows while you don't have photos yet */
+  border-right: var(--border);
+}
+
+.story-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* flip: picture goes to the right */
+.story--flip .story-media {
+  order: 2;
+  border-right: 0;
+  border-left: var(--border);
+}
+
+.story-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 3rem clamp(1.5rem, 6vw, 5rem);
+  background: var(--white);
+}
+
+.story--flip .story-text {
+  background: var(--sky);
+}
+
+.story-text h2 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+}
+
+.story-role {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1.25rem;
+  padding: 0.3rem 0.9rem;
+  background: var(--white);
+  border: 0.15rem solid var(--navy);
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.story-role::before {
+  content: "";
+  width: 0.75rem;
+  height: 0.75rem;
+  background: var(--accent);
+  border: 0.1rem solid var(--navy);
+  border-radius: 50%;
+}
+
+.story-desc {
+  max-width: 32rem;
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+/* ===== Text-only section (References: what we discovered) ===== */
+.discoveries {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+.discoveries h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  line-height: 1.15;
+}
+
+.discoveries h2:not(:first-child) {
+  margin-top: 2.5rem;
+}
+
+.discoveries p {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+/* ===== Buttons ===== */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.5rem;
+  background: var(--sun);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0.25rem 0.25rem 0 var(--navy);
+  color: var(--navy);
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn--plain {
+  background: var(--white);
+}
+
+.btn:hover {
+  transform: translate(0.15rem, 0.15rem);
+  box-shadow: 0.1rem 0.1rem 0 var(--navy);
+}
+
+/* ===== Footer ===== */
+.site-footer {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.site-footer a:focus-visible {
+  outline-color: var(--sun);
+}
+
+.footer-main {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2.5rem 2rem;
+}
+
+.footer-brand {
+  margin: 0 0 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 0.15rem solid rgba(255, 255, 255, 0.25);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.footer-columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem 5rem;
+}
+
+.footer-columns h2 {
+  margin: 0 0 0.75rem;
+  color: var(--sun);
+  font-size: 1rem;
+}
+
+.footer-columns ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-columns li + li {
+  margin-top: 0.5rem;
+}
+
+.footer-columns a:hover {
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  padding: 1rem 2rem;
+  background: rgba(0, 0, 0, 0.25);
+  font-size: 0.9rem;
+}
+
+.footer-bottom p {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+/* ===== Smaller screens: picture on top, text below ===== */
+@media (max-width: 800px) {
+  .story {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .story-media,
+  .story--flip .story-media {
+    order: 0;
+    height: 18rem;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: var(--border);
+  }
+
+  .story-text {
+    padding: 2rem 1.5rem;
+  }
+}

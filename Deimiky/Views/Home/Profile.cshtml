@@ -1,0 +1,29 @@
+@model MathPlayground.Data.UserAccount
+@{
+    ViewBag.Title = "Profile and settings";
+}
+
+@section Styles {
+    <link href="~/Content/dashboard.css" rel="stylesheet" />
+}
+
+<header class="page-bar">
+    <a class="back-link" href="javascript:history.back()">Back</a>
+    <h1 class="page-title">Profile and settings</h1>
+</header>
+
+<main class="dash profile-page">
+    <section class="profile-card">
+        <div class="profile-avatar">@Model.FullName.Substring(0, 1).ToUpper()</div>
+        <h2>@Model.FullName</h2>
+        <p>Signed in as a @Model.Role.ToLowerInvariant()</p>
+        <a class="btn" href="@Url.Action("Logout", "Home")">Log out</a>
+    </section>
+
+    <section>
+        <h2>Settings</h2>
+        <label class="dash-field"><input type="checkbox" /> Email me about new achievements</label>
+        <label class="dash-field"><input type="checkbox" /> Use reduced motion</label>
+        <p class="dash-note">Your profile and learning preferences are shown here.</p>
+    </section>
+</main>

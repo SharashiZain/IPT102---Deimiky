@@ -1,0 +1,71 @@
+@model MathPlayground.Models.TeacherDashboardViewModel
+@{
+    ViewBag.Title = "Teacher Dashboard";
+}
+@section Styles { <link href="~/Content/dashboard.css" rel="stylesheet" /> }
+<header class="page-bar"><h1 class="page-title">Teacher Dashboard</h1></header>
+<main class="dash">
+<section>
+<div class="roster-heading">
+    <div>
+        <h2>Class roster</h2>
+        <p class="dash-note">@(Model.ClassName ?? "Your class") · @Model.Students.Count student(s)</p>
+    </div>
+    <div class="roster-actions">
+        <a class="btn btn--plain" href="@Url.Action("ManageClass", "Home")">Edit class roster</a>
+    </div>
+</div>
+<div class="table-wrap">
+    <table class="roster">
+        <thead>
+            <tr>
+                <th>Student</th>
+                <th>Age</th>
+                <th>Difficulty</th>
+                <th>Achievements</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var student in Model.Students) {
+            <tr>
+                <td>@student.Name</td>
+                <td>@(student.Age.HasValue ? student.Age.ToString() : "-")</td>
+                <td>@student.Difficulty</td>
+                <td>@student.AchievementCount</td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>
+</section>
+<section>
+<h2>Class achievement overview</h2>
+<div class="stat-grid">
+    <div class="stat">
+        <span class="stat-value">@Model.Students.Count</span>
+        <span class="stat-label">Students</span>
+    </div>
+    <div class="stat">
+        <span class="stat-value">@Model.CertificateCount</span>
+        <span class="stat-label">Achievements</span>
+    </div>
+    <div class="stat">
+        <span class="stat-value">@Model.AverageScore%</span>
+        <span class="stat-label">Average score</span>
+    </div>
+</div>
+</section>
+<section>
+<h2>Materials and lessons</h2>
+<div class="dash-links">
+    <a class="hero-link dash-link dash-link--material" href="@Url.Action("Index", "Material")">
+        <span class="dash-link-title">Add Material</span>
+        <span class="dash-link-note">YouTube links, PPT and Word files</span>
+    </a>
+    <a class="hero-link dash-link dash-link--hub" href="@Url.Action("LearningHub", "Home")">
+        <span class="dash-link-title">Enter Learning Hub</span>
+        <span class="dash-link-note">Courses, assessments and achievements</span>
+    </a>
+</div>
+</section>
+</main>

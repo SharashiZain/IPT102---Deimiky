@@ -1,0 +1,25 @@
+﻿@model List<MathPlayground.Data.Quiz>
+@{
+    var quizzes = Model.Where(z => z.QuestionCount > 0).ToList();
+}
+
+@if (!quizzes.Any())
+{
+    <p class="dash-note">No assessments for this course yet.</p>
+}
+else
+{
+    <ul class="material-list">
+        @foreach (var z in quizzes)
+        {
+            <li class="material">
+                <span class="material-type material-type--ppt">Quiz</span>
+                <span class="material-info">
+                    <span class="material-title">@z.Title</span>
+                    <span class="material-meta">@z.QuestionCount question@(z.QuestionCount == 1 ? "" : "s")</span>
+                </span>
+                <a class="btn btn--plain" href="@Url.Action("Present", "Quiz", new { id = z.Id })">Show on screen</a>
+            </li>
+        }
+    </ul>
+}

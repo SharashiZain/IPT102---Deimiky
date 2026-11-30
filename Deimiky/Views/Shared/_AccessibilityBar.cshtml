@@ -1,0 +1,17 @@
+﻿<div class="a11y-bar" role="navigation" aria-label="Site navigation">
+    <a class="a11y-brand" href="@Url.Action("Index", "Home")">
+        <img src="~/Content/images/deimiky-logo.svg" alt="Deimiky home" />
+    </a>
+
+    <div class="a11y-tools">
+        @if (Session["User"] != null)
+        {
+            <a class="a11y-btn" href="@Url.Action("Profile", "Home")">Profile</a>
+            <a class="a11y-btn" href="@Url.Action("Logout", "Home")">Log out</a>
+        }
+        else if (ViewContext.RouteData.Values["action"].ToString() != "Index")
+        {
+            <a class="a11y-btn" href="@Url.Action("Login", "Home")">Log in</a>
+        }
+    </div>
+</div></div>

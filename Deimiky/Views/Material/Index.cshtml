@@ -1,0 +1,151 @@
+﻿@model List<MathPlayground.Data.Material>
+@{
+    ViewBag.Title = "Add Material";
+    string selected = ViewBag.SelectedCourse as string ?? "All courses";
+    string[] courses = { "Reading", "Numbers", "Counting", "Shapes", "Basic Calculation" };
+}
+
+@section Styles {
+    <link href="~/Content/dashboard.css" rel="stylesheet" />
+    <link href="~/Content/material.css" rel="stylesheet" />
+}
+
+<header class="page-bar">
+    <a class="back-link" href="javascript:history.back()">Back</a>
+    <h1 class="page-title">Materials</h1>
+</header>
+
+<main class="dash">
+
+    @if (TempData["Error"] != null)
+    {
+        <p class="dash-note" role="alert" style="color:#b00020;font-weight:bold">@TempData["Error"]</p>
+    }
+    @if (TempData["Success"] != null)
+    {
+        <p class="dash-note" role="status" style="color:#0b5b48;font-weight:bold">@TempData["Success"]</p>
+    }
+
+    <section>
+        <h2>Add new material</h2>
+        <p class="dash-note">Add a YouTube video, a PowerPoint or a Word document to show with your lessons.</p>
+
+        @using (Html.BeginForm("Add", "Material", FormMethod.Post,
+                new { @class = "material-form", enctype = "multipart/form-data" }))
+        {
+            @Html.AntiForgeryToken()
+
+            <label class="dash-field">
+                Title
+                <input type="text" name="title" required maxlength="150">
+            </label>
+
+            <label class="dash-field">
+                Course
+                <select name="course">
+                    <option>All courses</option>
+                    @foreach (var c in courses)
+                    {
+                        <option>@c</option>
+}
+                </select>
+            </label>
+
+            @* KEEP THIS ORDER: the CSS shows the field that matches the checked radio *@
+            <div class="type-picker">
+                <input type="radio" name="type" id="type-youtube" value="youtube" checked>
+                <label class="type-card" for="type-youtube">
+                    <span class="type-card-title">YouTube video</span>
+                    <span class="type-card-note">Paste a link</span>
+                </label>
+
+                <input type="radio" name="type" id="type-ppt" value="ppt">
+                <label class="type-card" for="type-ppt">
+                    <span class="type-card-title">PowerPoint</span>
+                    <span class="type-card-note">.ppt or .pptx file</span>
+                </label>
+
+                <input type="radio" name="type" id="type-word" value="word">
+                <label class="type-card" for="type-word">
+                    <span class="type-card-title">Word document</span>
+                    <span class="type-card-note">.doc or .docx file</span>
+                </label>
+
+                <div class="type-field type-field--youtube">
+                    <label class="dash-field">
+                        YouTube link
+                        <input type="url" name="youtubeUrl">
+                    </label>
+                </div>
+                <div class="type-field type-field--ppt">
+                    <label class="dash-field">
+                        PowerPoint file
+                        <input type="file" name="pptFile" accept=".ppt,.pptx">
+                    </label>
+                </div>
+                <div class="type-field type-field--word">
+                    <label class="dash-field">
+                        Word file
+                        <input type="file" name="wordFile" accept=".doc,.docx">
+                    </label>
+                </div>
+            </div>
+
+            <button class="btn" type="submit">Add material</button>
+        }
+    </section>
+
+    <section>
+        <h2>Your materials</h2>
+
+        @using (Html.BeginForm("Index", "Material", FormMethod.Get))
+        {
+            <label class="dash-field">
+                Filter materials
+                <select name="course" id="material-filter">
+                    <option @(selected == "All courses" ? "selected" : "")>All courses</option>
+                    @foreach (var c in courses)
+                    {
+                        <option @(selected == c ? "selected" : "")>@c</option>
+                    }
+                </select>
+            </label>
+            <button class="btn btn--plain" type="submit">Filter</button>
+        }
+
+        @if (!Model.Any())
+        {
+            <p class="dash-note">No materials yet. Add your first one above.</p>
+        }
+        else
+        {
+            <ul class="material-list">
+                @foreach (var m in Model)
+                {
+                    <li class="material">
+                        <span class="material-type material-type--@m.Type">
+                            @(m.Type == "youtube" ? "YouTube" : m.Type == "ppt" ? "PowerPoint" : "Word")
+                        </span>
+                        <span class="material-info">
+                            <span class="material-title">@m.Title</span>
+                            <span class="material-meta">@m.Course</span>
+                        </span>
+
+                         <a class="btn btn--plain" href="@Url.Action("Open", "Material", new { id = m.Id })">Open</a>
+
+                        @using (Html.BeginForm("Delete", "Material", FormMethod.Post, new { style = "display:inline" }))
+                        {
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@m.Id" />
+                            <button class="btn btn--plain" type="submit"
+                                    onclick="return confirm('Delete this material?');">
+                                Delete
+                            </button>
+                        }
+                    </li>
+                }
+            </ul>
+        }
+    </section>
+
+</main>

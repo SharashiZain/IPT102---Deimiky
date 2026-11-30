@@ -1,0 +1,128 @@
+@model MathPlayground.Models.AdminDashboardViewModel
+@{
+    ViewBag.Title = "Admin dashboard";
+    int currentAdminId = (int)ViewBag.CurrentAdminId;
+}
+
+@section Styles {
+    <link href="~/Content/dashboard.css" rel="stylesheet" />
+    <link href="~/Content/material.css" rel="stylesheet" />
+    <style>
+        .admin-table-wrap { width: 100%; overflow-x: auto; }
+        .admin-table { width: 100%; min-width: 980px; border-collapse: collapse; table-layout: auto; background: #fff; }
+        .admin-table th, .admin-table td { padding: 12px 14px; border-bottom: 1px solid #d7dfeb; text-align: left; vertical-align: middle; }
+        .admin-table th { background: #eaf0f8; color: #1d2b4f; font-weight: 700; white-space: nowrap; }
+        .admin-table tbody tr:nth-child(even) { background: #f7f9fc; }
+        .admin-table tbody tr:hover { background: #fff8df; }
+        .admin-table--accounts { min-width: 1020px; }
+        .admin-table--logs { min-width: 1180px; }
+        .admin-role-form { display: flex; min-width: 190px; align-items: center; gap: 8px; }
+        .admin-role-form select { min-width: 105px; padding: 8px; }
+        .admin-role-form .btn, .admin-manage-form .btn { margin: 0; white-space: nowrap; }
+        .admin-user-cell, .admin-detail-cell { white-space: normal; overflow-wrap: anywhere; }
+        .admin-detail-cell { min-width: 280px; max-width: 440px; }
+        .admin-manage-form { margin: 0; }
+    </style>
+}
+
+<header class="page-bar">
+    <a class="back-link" href="@Url.Action("Index", "Home")">Home</a>
+    <h1 class="page-title">Admin dashboard</h1>
+</header>
+
+<main class="dash">
+    @if (TempData["Error"] != null)
+    {
+        <p class="dash-note" role="alert" style="color:#b00020;font-weight:bold">@TempData["Error"]</p>
+    }
+    @if (TempData["Success"] != null)
+    {
+        <p class="dash-note" role="status" style="color:#0b5b48;font-weight:bold">@TempData["Success"]</p>
+    }
+
+    <section>
+        <h2>Accounts (@Model.Accounts.Count)</h2>
+        <p class="dash-note">Administrators can change Parent/Teacher roles and deactivate accounts. Admin roles are managed through the server bootstrap settings.</p>
+        <div class="admin-table-wrap">
+            <table class="admin-table admin-table--accounts">
+                <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Created</th><th>Status</th><th>Manage</th></tr></thead>
+                <tbody>
+                    @foreach (var account in Model.Accounts)
+                    {
+                        <tr>
+                            <td>@account.FullName</td>
+                            <td>@account.Email</td>
+                            <td class="admin-user-cell">
+                                @if (account.Role == "Admin")
+                                { <strong>Admin</strong> }
+                                else
+                                {
+                                    using (Html.BeginForm("SetRole", "Admin", FormMethod.Post, new { @class = "admin-role-form" }))
+                                    {
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="accountId" value="@account.Id" />
+                                        <select name="role" aria-label="Role for @account.FullName">
+                                            <option value="Parent" @(account.Role == "Parent" ? "selected" : "")>Parent</option>
+                                            <option value="Teacher" @(account.Role == "Teacher" ? "selected" : "")>Teacher</option>
+                                        </select>
+                                        <button class="btn btn--plain" type="submit">Save</button>
+                                    }
+                                }
+                            </td>
+                            <td>@account.CreatedAt.ToLocalTime().ToString("g")</td>
+                            <td>@(account.IsActive ? "Active" : "Inactive")</td>
+                            <td>
+                                @if (account.Id == currentAdminId)
+                                {
+                                    <span>Current account</span>
+                                }
+                                else
+                                {
+                                    using (Html.BeginForm("SetActive", "Admin", FormMethod.Post, new { @class = "admin-manage-form" }))
+                                    {
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="accountId" value="@account.Id" />
+                                        <button class="btn btn--plain" type="submit" name="isActive" value="@(account.IsActive ? "false" : "true")">
+                                            @(account.IsActive ? "Deactivate" : "Activate")
+                                        </button>
+                                    }
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h2>Assessment generation history</h2>
+        <p class="dash-note">Recent uploads and generation outcomes. Lesson contents and API keys are not recorded.</p>
+        @if (Model.GenerationLogs.Count == 0)
+        {
+            <p class="dash-note">No generation attempts have been logged.</p>
+        }
+        else
+        {
+            <div class="admin-table-wrap">
+                <table class="admin-table admin-table--logs">
+                    <thead><tr><th>When</th><th>User</th><th>Assessment</th><th>Model</th><th>Status</th><th>Progress</th><th>Details</th></tr></thead>
+                    <tbody>
+                        @foreach (var log in Model.GenerationLogs)
+                        {
+                            <tr>
+                                <td>@log.CreatedAt.ToLocalTime().ToString("g")</td>
+                                <td class="admin-user-cell">@log.UserName<br />@log.UserEmail</td>
+                                <td>@log.AssessmentTitle</td>
+                                <td>@log.ModelName</td>
+                                <td>@log.Status</td>
+                                <td>@log.Progress%</td>
+                                <td class="admin-detail-cell">@(string.IsNullOrWhiteSpace(log.ErrorMessage) ? "No error details" : log.ErrorMessage)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+</main>

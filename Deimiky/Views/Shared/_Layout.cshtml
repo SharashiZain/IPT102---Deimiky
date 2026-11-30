@@ -1,0 +1,160 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewBag.Title</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link href="~/Content/home.css" rel="stylesheet" />
+    @RenderSection("Styles", required: false)
+    <!-- shared.css must stay LAST so it can adjust the files above -->
+    <link href="~/Content/shared.css" rel="stylesheet" />
+</head>
+<body class="@ViewBag.BodyClass">
+    @Html.Partial("_AccessibilityBar")
+
+    @RenderBody()
+
+    @RenderSection("Scripts", required: false)
+    <style>
+        .assessment-toast{position:fixed;right:20px;bottom:20px;z-index:2000;width:min(390px,calc(100vw - 32px));padding:16px 18px;border:2px solid #1d2b4f;border-radius:14px;background:#fff;color:#1d2b4f;box-shadow:4px 5px 0 #1d2b4f;font-family:inherit;cursor:pointer}
+        .assessment-toast__top,.assessment-toast__bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}
+        .assessment-toast__title{font-weight:700}
+        .assessment-toast__status{font-size:.82rem;font-weight:600;opacity:.8}
+        .assessment-toast__message{margin:8px 0 12px;line-height:1.35}
+        .assessment-toast__track{height:10px;overflow:hidden;border-radius:99px;background:#e8edf5}
+        .assessment-toast__fill{width:0;height:100%;border-radius:inherit;background:#ffc83d;transition:width .35s ease,background-color .2s ease}
+        .assessment-toast__bottom{margin-top:7px;font-size:.82rem}
+        .assessment-toast__review{font-weight:700;color:#1d2b4f}
+        .assessment-toast__dismiss{border:0;background:transparent;color:inherit;font-size:20px;line-height:1;cursor:pointer}
+        .assessment-toast[data-state="success"] .assessment-toast__fill{background:#198754}
+        .assessment-toast[data-state="failed"] .assessment-toast__fill{background:#c62828}
+    </style>
+    <aside id="assessment-generation-toast" class="assessment-toast" role="status" aria-live="polite" tabindex="0" hidden>
+        <div class="assessment-toast__top">
+            <strong class="assessment-toast__title">Assessment generation</strong>
+            <span id="assessment-generation-status" class="assessment-toast__status"></span>
+        </div>
+        <p id="assessment-generation-message" class="assessment-toast__message"></p>
+        <div class="assessment-toast__track" role="progressbar" aria-label="Assessment generation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="assessment-generation-fill" class="assessment-toast__fill"></div>
+        </div>
+        <div class="assessment-toast__bottom">
+            <span id="assessment-generation-percent">0%</span>
+            <a id="assessment-generation-review" class="assessment-toast__review" href="#" hidden>Review questions</a>
+            <button id="assessment-generation-dismiss" class="assessment-toast__dismiss" type="button" aria-label="Dismiss notification">&times;</button>
+        </div>
+    </aside>
+    <script>
+        (function () {
+            var jobStorageKey = "assessmentGenerationJobId";
+            var resultStorageKey = "assessmentGenerationLastResult";
+            var toast = document.getElementById("assessment-generation-toast");
+            var message = document.getElementById("assessment-generation-message");
+            var status = document.getElementById("assessment-generation-status");
+            var percent = document.getElementById("assessment-generation-percent");
+            var progressBar = toast.querySelector('[role="progressbar"]');
+            var progressFill = document.getElementById("assessment-generation-fill");
+            var review = document.getElementById("assessment-generation-review");
+            var pollTimer;
+            var lastProgress = 0;
+
+            function showToast(text, value, state, reviewUrl) {
+                lastProgress = Math.max(0, Math.min(100, parseInt(value, 10) || 0));
+                message.textContent = text;
+                toast.dataset.state = state || 'generating';
+                status.textContent = state === 'success' ? 'SUCCESS' : state === 'failed' ? 'FAILED' :
+                    state === 'uploading' ? 'UPLOADING' : state === 'checking' ? 'CHECKING' : 'IN PROGRESS';
+                percent.textContent = (state === 'generating' ? 'Estimated: ' : '') + lastProgress + '%';
+                progressFill.style.width = lastProgress + '%';
+                progressBar.setAttribute('aria-valuenow', lastProgress);
+                review.hidden = !reviewUrl;
+                if (reviewUrl) review.href = reviewUrl;
+                toast.hidden = false;
+            }
+
+            window.showAssessmentGenerationToast = showToast;
+            function showSavedResult() {
+                var saved = window.localStorage.getItem(resultStorageKey);
+                if (!saved) return false;
+                try {
+                    var result = JSON.parse(saved);
+                    if (Date.now() - result.savedAt > 30 * 60 * 1000) {
+                        window.localStorage.removeItem(resultStorageKey);
+                        return false;
+                    }
+                    showToast(result.message, result.progress, result.state, result.reviewUrl);
+                    return true;
+                } catch (error) {
+                    window.localStorage.removeItem(resultStorageKey);
+                    return false;
+                }
+            }
+
+            window.pollAssessmentGeneration = function () {
+                var jobId = window.localStorage.getItem(jobStorageKey);
+                if (!jobId) {
+                    showSavedResult();
+                    return;
+                }
+                window.clearTimeout(pollTimer);
+                fetch('@Url.Action("GenerationStatus", "Quiz")?id=' + encodeURIComponent(jobId), { credentials: 'same-origin' })
+                    .then(function (response) {
+                        if (!response.ok) throw new Error('Status check failed');
+                        return response.json();
+                    })
+                    .then(function (result) {
+                        if (result.status === 'queued' || result.status === 'generating') {
+                            showToast(result.status === 'queued' ? 'Lesson received. Preparing questions…' : 'Gemini is generating questions. You can keep using the website.', result.progress, 'generating');
+                            pollTimer = window.setTimeout(window.pollAssessmentGeneration, 1800);
+                        } else if (result.status === 'completed') {
+                            window.localStorage.removeItem(jobStorageKey);
+                            var completed = { message: 'SUCCESS — Questions were generated and are ready to review.', progress: 100, state: 'success', reviewUrl: result.reviewUrl, savedAt: Date.now() };
+                            window.localStorage.setItem(resultStorageKey, JSON.stringify(completed));
+                            showToast(completed.message, completed.progress, completed.state, completed.reviewUrl);
+                        } else if (result.status === 'failed' || result.status === 'notFound') {
+                            window.localStorage.removeItem(jobStorageKey);
+                            var failed = { message: 'FAILED — ' + (result.message || 'Question generation failed. Please try again.'), progress: result.progress, state: 'failed', savedAt: Date.now() };
+                            window.localStorage.setItem(resultStorageKey, JSON.stringify(failed));
+                            showToast(failed.message, failed.progress, failed.state);
+                        }
+                    })
+                    .catch(function () {
+                        showToast('Connection interrupted. Checking generation status…', lastProgress, 'checking');
+                        pollTimer = window.setTimeout(window.pollAssessmentGeneration, 4000);
+                    });
+            };
+
+            function checkFromToast() {
+                if (window.localStorage.getItem(jobStorageKey)) {
+                    showToast('Checking the latest generation status…', lastProgress, 'checking');
+                    window.pollAssessmentGeneration();
+                }
+            }
+            toast.addEventListener('click', function (event) {
+                if (event.target === review || review.contains(event.target) || event.target.id === 'assessment-generation-dismiss') return;
+                checkFromToast();
+            });
+            toast.addEventListener('keydown', function (event) {
+                if ((event.key === 'Enter' || event.key === ' ') && event.target === toast) {
+                    event.preventDefault();
+                    checkFromToast();
+                }
+            });
+            document.getElementById('assessment-generation-dismiss').addEventListener('click', function () {
+                toast.hidden = true;
+                window.localStorage.removeItem(resultStorageKey);
+            });
+            window.addEventListener('storage', function (event) {
+                if (event.key === jobStorageKey && event.newValue) window.pollAssessmentGeneration();
+                if (event.key === resultStorageKey && event.newValue) showSavedResult();
+            });
+            window.pollAssessmentGeneration();
+        })();
+    </script>
+</body>
+</html>

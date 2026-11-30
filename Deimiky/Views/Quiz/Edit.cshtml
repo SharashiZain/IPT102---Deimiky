@@ -1,0 +1,164 @@
+﻿@model MathPlayground.Data.Quiz
+@{
+    ViewBag.Title = "Edit assessment";
+    string[] courses = { "Reading", "Numbers", "Counting", "Shapes", "Basic Calculation" };
+
+    // What the user typed last time, if the last attempt had an error
+    string draftText = TempData["DraftText"] as string;
+    string draftType = TempData["DraftType"] as string ?? "choice";
+    string[] draftChoices = TempData["DraftChoices"] as string[] ?? new string[4];
+    int draftCorrect = TempData["DraftCorrect"] as int? ?? 0;
+    string draftKey = TempData["DraftKey"] as string;
+}
+
+@section Styles {
+    <link href="~/Content/dashboard.css" rel="stylesheet" />
+    <link href="~/Content/assessments.css" rel="stylesheet" />
+    <link href="~/Content/material.css" rel="stylesheet" />
+}
+
+<header class="page-bar">
+    <a class="back-link" href="@Url.Action("Index", "Quiz")">Back to list</a>
+    <h1 class="page-title">@Model.Title</h1>
+</header>
+
+<main class="dash">
+
+    @if (TempData["Error"] != null)
+    {
+        <p class="dash-note" role="alert" style="color:#b00020;font-weight:bold">@TempData["Error"]</p>
+    }
+    @if (TempData["Success"] != null)
+    {
+        <p class="dash-note" role="status" style="color:#0b5b48;font-weight:bold">@TempData["Success"]</p>
+    }
+
+    <section>
+        <h2>Details</h2>
+
+        @using (Html.BeginForm("SaveDetails", "Quiz", new { id = Model.Id }, FormMethod.Post, new { @class = "material-form" }))
+        {
+            @Html.AntiForgeryToken()
+
+            <label class="dash-field">
+                Title
+                <input type="text" name="title" required maxlength="150" value="@Model.Title">
+            </label>
+
+            <label class="dash-field">
+                Description (optional)
+                <textarea name="description" rows="2" maxlength="500">@Model.Description</textarea>
+            </label>
+
+            <label class="dash-field">
+                Course
+                <select name="course">
+                    <option @(Model.Course == "All courses" ? "selected" : "")>All courses</option>
+                    @foreach (var c in courses)
+                    {
+                        <option @(Model.Course == c ? "selected" : "")>@c</option>
+                    }
+                </select>
+            </label>
+
+            <button class="btn btn--plain" type="submit">Save details</button>
+        }
+    </section>
+
+    <section>
+        <h2>Questions (@Model.Questions.Count)</h2>
+
+        @if (Model.Questions.Count == 0)
+        {
+            <p class="dash-note">No questions yet. Add your first one below.</p>
+        }
+        else
+        {
+            <p><a class="btn" href="@Url.Action("Present", "Quiz", new { id = Model.Id })">Show on screen</a></p>
+
+            <ul class="question-list">
+                @for (int n = 0; n < Model.Questions.Count; n++)
+                {
+                    var q = Model.Questions[n];
+                    <li class="question">
+                        <p class="question-text"><span class="question-number">@(n + 1)</span>@q.QuestionText</p>
+
+                        @if (q.Type == "choice")
+                        {
+                            <ul class="choices">
+                                @for (int i = 0; i < q.Choices.Count; i++)
+                                {
+                                    <li>
+                                        <strong>@((char)('A' + i)).</strong> @q.Choices[i].ChoiceText
+                                        @if (q.Choices[i].IsCorrect)
+                                        {<span> ✓ correct</span>}
+                                    </li>
+                                }
+                            </ul>
+                        }
+                        else
+                        {
+                            <p class="dash-note">Short answer. Answer key: @(string.IsNullOrEmpty(q.AnswerKey) ? "none" : q.AnswerKey)</p>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(q.Explanation))
+                        {
+                            <p class="dash-note">Explanation: @q.Explanation</p>
+                        }
+
+                        @using (Html.BeginForm("DeleteQuestion", "Quiz", new { id = Model.Id, questionId = q.Id }, FormMethod.Post, new { style = "display:inline" }))
+                        {
+                            @Html.AntiForgeryToken()
+                            <button class="btn btn--plain" type="submit"
+                                    onclick="return confirm('Delete this question?');">
+                                Delete question
+                            </button>
+                        }
+                    </li>
+                }
+            </ul>
+        }
+    </section>
+
+    <section>
+        <h2>Add a question</h2>
+        <p class="dash-note">For multiple choice, fill in the choices and select the circle beside the correct one. For short answer, you can type the answer key.</p>
+
+        @using (Html.BeginForm("AddQuestion", "Quiz", new { id = Model.Id }, FormMethod.Post, new { @class = "material-form" }))
+        {
+            @Html.AntiForgeryToken()
+
+            <label class="dash-field">
+                Question
+                <input type="text" name="questionText" required maxlength="500" value="@draftText">
+            </label>
+
+            <label class="dash-field">
+                Question type
+                <select name="type">
+                    <option value="choice" @(draftType == "choice" ? "selected" : "")>Multiple choice</option>
+                    <option value="text" @(draftType == "text" ? "selected" : "")>Short answer</option>
+                </select>
+            </label>
+
+            <fieldset>
+                <legend>Choices (multiple choice)</legend>
+                @for (int i = 0; i < 4; i++)
+                {
+                    <label class="dash-field">
+                        <input type="radio" name="correct" value="@i" @(i == draftCorrect ? "checked" : "")>
+                        <input type="text" name="choices" maxlength="200" placeholder="Choice @((char)('A' + i))"
+                               value="@(i < draftChoices.Length ? draftChoices[i] : null)">
+                    </label>
+                }
+            </fieldset>
+
+            <label class="dash-field">
+                Answer key (short answer, optional)
+                <input type="text" name="answerKey" maxlength="200" value="@draftKey">
+            </label>
+
+            <button class="btn" type="submit">Add question</button>
+        }
+    </section>
+
+</main>
