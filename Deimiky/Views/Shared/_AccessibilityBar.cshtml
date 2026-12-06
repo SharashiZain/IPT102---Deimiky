@@ -1,17 +1,78 @@
-﻿<div class="a11y-bar" role="navigation" aria-label="Site navigation">
+﻿@{
+    var account = Session["User"] as MathPlayground.Data.UserAccount;
+}
+
+<header class="a11y-bar">
     <a class="a11y-brand" href="@Url.Action("Index", "Home")">
         <img src="~/Content/images/deimiky-logo.svg" alt="Deimiky home" />
     </a>
 
-    <div class="a11y-tools">
-        @if (Session["User"] != null)
+    <nav class="site-nav__main" aria-label="Main navigation">
+        <details class="site-nav__dropdown">
+            <summary class="site-nav__button"><span aria-hidden="true">▦</span> Explore <span aria-hidden="true">⌄</span></summary>
+            <div class="site-nav__panel">
+                <a href="@Url.Action("LearningHub", "Home")">All learning areas</a>
+                <a href="@Url.Action("Course", "Home", new { name = "Reading" })">Reading</a>
+                <a href="@Url.Action("Course", "Home", new { name = "Counting" })">Counting</a>
+                <a href="@Url.Action("Course", "Home", new { name = "Shapes" })">Shapes</a>
+                <a href="@Url.Action("Course", "Home", new { name = "Basic Calculation" })">Basic Calculation</a>
+            </div>
+        </details>
+
+        <form class="site-search" action="@Url.Action("Course", "Home")" method="get" role="search">
+            <span class="site-search__icon" aria-hidden="true">⌕</span>
+            <input type="search" name="name" list="course-search-options" placeholder="Search courses and lessons..." aria-label="Search learning areas" />
+            <datalist id="course-search-options">
+                <option value="Reading"></option>
+                <option value="Counting"></option>
+                <option value="Shapes"></option>
+                <option value="Basic Calculation"></option>
+            </datalist>
+            <button type="submit" aria-label="Search">Search</button>
+        </form>
+
+        <details class="site-nav__dropdown site-nav__learner-menu">
+            <summary class="site-nav__button">Learner <span aria-hidden="true">⌄</span></summary>
+            <div class="site-nav__panel">
+                <a href="@Url.Action("LearningHub", "Home")">Learner courses</a>
+                <a href="@Url.Action("Assessments", "Home")">Assessments</a>
+                <a href="@Url.Action("Achievements", "Home")">Achievements</a>
+            </div>
+        </details>
+    </nav>
+
+    <nav class="site-nav__utilities" aria-label="Account and help">
+        <a class="site-nav__utility-link" href="@Url.Action("Register", "Home")">Teach</a>
+        <a class="site-nav__utility-link" href="@Url.Action("About", "Home")">About</a>
+        <span class="site-nav__locale" aria-label="Language: English"><span aria-hidden="true">◎</span> EN</span>
+        <a class="site-nav__help" href="@Url.Action("References", "Home")" aria-label="Help and references" title="Help">?</a>
+        @if (account != null)
         {
-            <a class="a11y-btn" href="@Url.Action("Profile", "Home")">Profile</a>
-            <a class="a11y-btn" href="@Url.Action("Logout", "Home")">Log out</a>
+            <details class="account-menu">
+                <summary class="a11y-btn account-menu__trigger">
+                    <span class="account-menu__avatar">
+                        @if (!string.IsNullOrEmpty(account.ProfileImageFileName))
+                        {
+                            <img src="@Url.Action("ProfileImage", "Home")" alt="" />
+                        }
+                        else
+                        {
+                            @(string.IsNullOrWhiteSpace(account.FullName) ? "?" : account.FullName.Substring(0, 1).ToUpperInvariant())
+                        }
+                    </span>
+                    <span>Profile</span>
+                    <span aria-hidden="true">&#9662;</span>
+                </summary>
+                <div class="account-menu__panel">
+                    <a href="@Url.Action("Profile", "Home")">Settings</a>
+                    <a href="@Url.Action("Logout", "Home")">Log out</a>
+                </div>
+            </details>
         }
-        else if (ViewContext.RouteData.Values["action"].ToString() != "Index")
+        else
         {
-            <a class="a11y-btn" href="@Url.Action("Login", "Home")">Log in</a>
+            <a class="site-nav__login" href="@Url.Action("Login", "Home")">Log in</a>
+            <a class="site-nav__signup" href="@Url.Action("Register", "Home")">Sign up</a>
         }
-    </div>
-</div></div>
+    </nav>
+</header>

@@ -4,6 +4,24 @@
 
 @section Styles {
     <link href="~/Content/hub.css" rel="stylesheet" />
+    <style>
+        .topic-card-image-placeholder {
+            align-items: center;
+            aspect-ratio: 1 / 1;
+            background-color: #f3f4f6;
+            border: 2px dashed #cbd5e1;
+            display: flex;
+            justify-content: center;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .topic-card-image-placeholder img {
+            height: 100%;
+            object-fit: cover;
+            width: 100%;
+        }
+    </style>
 }
 
 <!-- ===== TOP BAR (later this back link can go to the Parent or Teacher dashboard) ===== -->
@@ -22,27 +40,30 @@
 
         <div class="topic-grid hub-courses">
             <a class="topic-card" href="@Url.Action("Course", "Home", new { name = "Reading" })">
-                <img src="~/Content/images/reading.png" alt="">
+                <div class="topic-card-image-placeholder">
+                    <img src="~/Content/images/ReadingIrvine.jpg" alt="" onerror="this.style.display='none'">
+                </div>
                 <span>Reading</span>
             </a>
 
-            <a class="topic-card" href="@Url.Action("Course", "Home", new { name = "Numbers" })">
-                <img src="~/Content/images/numbers.png" alt="">
-                <span>Numbers</span>
-            </a>
-
             <a class="topic-card" href="@Url.Action("Course", "Home", new { name = "Counting" })">
-                <img src="~/Content/images/counting.png" alt="">
+                <div class="topic-card-image-placeholder">
+                    <img src="~/Content/images/NumbersKahlil.jpg" alt="" onerror="this.style.display='none'">
+                </div>
                 <span>Counting</span>
             </a>
 
             <a class="topic-card" href="@Url.Action("Course", "Home", new { name = "Shapes" })">
-                <img src="~/Content/images/shapes.png" alt="">
+                <div class="topic-card-image-placeholder">
+                    <img src="~/Content/images/ShapesMarco.jpg" alt="" onerror="this.style.display='none'">
+                </div>
                 <span>Shapes</span>
             </a>
 
             <a class="topic-card" href="@Url.Action("Course", "Home", new { name = "Basic Calculation" })">
-                <img src="~/Content/images/operations.png" alt="">
+                <div class="topic-card-image-placeholder">
+                    <img src="~/Content/images/OperationJones.jpg" alt="" onerror="this.style.display='none'">
+                </div>
                 <span>Basic Calculation</span>
             </a>
         </div>
@@ -55,7 +76,7 @@
         <div class="hub-links">
             <a class="hero-link hub-link hub-link--assess" href="@Url.Action("Assessments", "Home")">
                 <span class="hub-link-title">Assessments</span>
-                <span class="hub-link-note">Midterm 1, Midterm 2 and Finals</span>
+                <span class="hub-link-note">Create assessment and View Assessment</span>
             </a>
 
             <a class="hero-link hub-link hub-link--awards" href="@Url.Action("Achievements", "Home")">

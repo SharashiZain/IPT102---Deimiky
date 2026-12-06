@@ -17,8 +17,15 @@ BEGIN
         PasswordHash NVARCHAR(400) NOT NULL,
         Role NVARCHAR(20) NOT NULL,
         CreatedAt DATETIME2 NOT NULL CONSTRAINT DF_Users_CreatedAt DEFAULT SYSUTCDATETIME(),
+        ProfileImageFileName NVARCHAR(100) NULL,
         CONSTRAINT CK_Users_Role CHECK (Role IN (N'Teacher', N'Parent'))
     );
+END
+GO
+
+IF COL_LENGTH(N'dbo.Users', N'ProfileImageFileName') IS NULL
+BEGIN
+    ALTER TABLE dbo.Users ADD ProfileImageFileName NVARCHAR(100) NULL;
 END
 GO
 

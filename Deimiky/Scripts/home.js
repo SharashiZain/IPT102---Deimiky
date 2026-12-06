@@ -1,10 +1,10 @@
 (function () {
     function startTicker() {
         var numberTrack = document.getElementById('numbers-track');
-        var shapesTrack = document.getElementById('shapes-track');
-        if (!numberTrack || !shapesTrack) return;
+        var lettersTrack = document.getElementById('letters-track');
+        if (!numberTrack || !lettersTrack) return;
 
-        var tracks = [numberTrack, shapesTrack];
+        var tracks = [numberTrack, lettersTrack];
         var activeIndex = 0;
         var duration = 20000;
         var startedAt = null;

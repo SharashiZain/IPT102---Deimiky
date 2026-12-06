@@ -15,7 +15,7 @@ namespace MathPlayground.Controllers
         private const int MaxFileBytes = 20 * 1024 * 1024;   // 20 MB
 
         private static readonly string[] Courses =
-            { "Reading", "Numbers", "Counting", "Shapes", "Basic Calculation" };
+            { "Reading", "Counting", "Shapes", "Basic Calculation" };
 
         private UserAccount CurrentUser { get { return Session["User"] as UserAccount; } }
 
@@ -35,6 +35,7 @@ namespace MathPlayground.Controllers
             var user = CurrentUser;
             if (user == null) return RedirectToAction("Login", "Home");
 
+            if (string.Equals(course, "Numbers", StringComparison.OrdinalIgnoreCase)) course = "Counting";
             ViewBag.SelectedCourse = string.IsNullOrEmpty(course) ? "All courses" : course;
             return View(repository.GetMaterials(user.Id, course));
         }

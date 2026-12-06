@@ -15,7 +15,7 @@ namespace MathPlayground.Controllers
         private readonly SchoolRepository repository = new SchoolRepository();
 
         private static readonly string[] Courses =
-            { "Reading", "Numbers", "Counting", "Shapes", "Basic Calculation" };
+            { "Reading", "Counting", "Shapes", "Basic Calculation" };
 
         private UserAccount CurrentUser { get { return Session["User"] as UserAccount; } }
 

@@ -5,6 +5,87 @@
 
 @section Styles {
     <link href="~/Content/dashboard.css" rel="stylesheet" />
+    <style>
+        .profile-page section + section {
+            margin-top: 1.5rem;
+        }
+
+        .profile-page .profile-card,
+        .profile-page .profile-settings {
+            max-width: 46rem;
+            margin-right: auto;
+            margin-left: auto;
+            padding: 1.5rem;
+            background: var(--white);
+            border: var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .profile-page .profile-card {
+            display: grid;
+            grid-template-columns: minmax(6rem, 8rem) minmax(0, 1fr);
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .profile-page .profile-avatar {
+            display: grid;
+            place-items: center;
+            width: 8rem;
+            height: 8rem;
+            overflow: hidden;
+            background: var(--sun);
+            border: var(--border);
+            border-radius: 50%;
+            color: var(--navy);
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .profile-page .profile-avatar img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .profile-details,
+        .profile-settings-form {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .profile-detail {
+            display: grid;
+            grid-template-columns: minmax(5rem, 7rem) minmax(0, 1fr);
+            gap: 0.75rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 1px solid #d5dbe5;
+        }
+
+        .profile-detail-label,
+        .profile-help {
+            font-size: 0.9rem;
+        }
+
+        .profile-settings-form input[type="text"],
+        .profile-settings-form input[type="file"] {
+            box-sizing: border-box;
+            width: 100%;
+            max-width: 32rem;
+            padding: 0.65rem 0.75rem;
+            background: var(--white);
+            border: var(--border);
+            border-radius: 0.5rem;
+            font: inherit;
+        }
+
+        .profile-settings-form .btn {
+            justify-self: start;
+        }
+    </style>
 }
 
 <header class="page-bar">
@@ -14,16 +95,53 @@
 
 <main class="dash profile-page">
     <section class="profile-card">
-        <div class="profile-avatar">@Model.FullName.Substring(0, 1).ToUpper()</div>
-        <h2>@Model.FullName</h2>
-        <p>Signed in as a @Model.Role.ToLowerInvariant()</p>
-        <a class="btn" href="@Url.Action("Logout", "Home")">Log out</a>
+        <div class="profile-avatar" style="width:8rem;height:8rem;">
+            @if (!string.IsNullOrEmpty(Model.ProfileImageFileName))
+            {
+                <img src="@Url.Action("ProfileImage", "Home")" alt="Profile photo" style="display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;" />
+            }
+            else
+            {
+                @(string.IsNullOrWhiteSpace(Model.FullName) ? "?" : Model.FullName.Substring(0, 1).ToUpperInvariant())
+            }
+        </div>
+        <div class="profile-details">
+            <h2>Profile</h2>
+            <div class="profile-detail">
+                <span class="profile-detail-label">Name</span>
+                <strong>@Model.FullName</strong>
+            </div>
+            <div class="profile-detail">
+                <span class="profile-detail-label">Account type</span>
+                <strong>@Model.Role</strong>
+            </div>
+        </div>
     </section>
 
-    <section>
+    <section class="profile-settings">
         <h2>Settings</h2>
-        <label class="dash-field"><input type="checkbox" /> Email me about new achievements</label>
-        <label class="dash-field"><input type="checkbox" /> Use reduced motion</label>
-        <p class="dash-note">Your profile and learning preferences are shown here.</p>
+        @if (TempData["ProfileError"] != null)
+        {
+            <p class="dash-note profile-message profile-message--error" role="alert">@TempData["ProfileError"]</p>
+        }
+        @if (TempData["ProfileSuccess"] != null)
+        {
+            <p class="dash-note profile-message" role="status">@TempData["ProfileSuccess"]</p>
+        }
+
+        @using (Html.BeginForm("UpdateProfile", "Home", FormMethod.Post, new { enctype = "multipart/form-data", @class = "profile-settings-form" }))
+        {
+            @Html.AntiForgeryToken()
+            <label class="dash-field">
+                Name
+                <input type="text" name="fullName" value="@Model.FullName" maxlength="120" required />
+            </label>
+            <label class="dash-field">
+                Profile image
+                <input type="file" name="profileImage" accept=".jpg,.jpeg,.png,image/jpeg,image/png" />
+                <span class="profile-help">JPG or PNG, up to 4 MB. Leave empty to keep your current photo.</span>
+            </label>
+            <button class="btn" type="submit">Save settings</button>
+        }
     </section>
 </main>

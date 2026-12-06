@@ -12,6 +12,11 @@ namespace MathPlayground.Data
     {
         private readonly string connectionString = ConfigurationManager.ConnectionStrings["SchoolDb"].ConnectionString;
 
+        private static string NormalizeCourse(string course)
+        {
+            return string.Equals(course, "Numbers", StringComparison.OrdinalIgnoreCase) ? "Counting" : course;
+        }
+
         public void Initialize()
         {
             var builder = new SqlConnectionStringBuilder(connectionString);
@@ -34,8 +39,9 @@ namespace MathPlayground.Data
                 using (var command = connection.CreateCommand())
                 {
                     command.CommandText = @"
-IF OBJECT_ID('dbo.Users') IS NULL CREATE TABLE dbo.Users (Id INT IDENTITY PRIMARY KEY, FullName NVARCHAR(120) NOT NULL, Email NVARCHAR(255) NOT NULL UNIQUE, PasswordHash NVARCHAR(400) NOT NULL, Role NVARCHAR(20) NOT NULL, CreatedAt DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME());
+IF OBJECT_ID('dbo.Users') IS NULL CREATE TABLE dbo.Users (Id INT IDENTITY PRIMARY KEY, FullName NVARCHAR(120) NOT NULL, Email NVARCHAR(255) NOT NULL UNIQUE, PasswordHash NVARCHAR(400) NOT NULL, Role NVARCHAR(20) NOT NULL, CreatedAt DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME(), ProfileImageFileName NVARCHAR(100) NULL);
 IF COL_LENGTH('dbo.Users', 'IsActive') IS NULL ALTER TABLE dbo.Users ADD IsActive BIT NOT NULL CONSTRAINT DF_Users_IsActive DEFAULT 1;
+IF COL_LENGTH('dbo.Users', 'ProfileImageFileName') IS NULL ALTER TABLE dbo.Users ADD ProfileImageFileName NVARCHAR(100) NULL;
 IF OBJECT_ID('dbo.AssessmentGenerationLogs') IS NULL CREATE TABLE dbo.AssessmentGenerationLogs (JobId NVARCHAR(32) PRIMARY KEY, OwnerId INT NOT NULL REFERENCES dbo.Users(Id), AssessmentTitle NVARCHAR(150) NOT NULL, ModelName NVARCHAR(80) NOT NULL, Status NVARCHAR(20) NOT NULL, Progress INT NOT NULL DEFAULT 0, ErrorMessage NVARCHAR(1000) NULL, CreatedAt DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME(), CompletedAt DATETIME2 NULL);
 IF OBJECT_ID('dbo.Classes') IS NULL CREATE TABLE dbo.Classes (Id INT IDENTITY PRIMARY KEY, Name NVARCHAR(120) NOT NULL, TeacherId INT NOT NULL REFERENCES dbo.Users(Id));
 IF OBJECT_ID('dbo.Students') IS NULL CREATE TABLE dbo.Students (Id INT IDENTITY PRIMARY KEY, FullName NVARCHAR(120) NOT NULL, Age INT NULL, ClassId INT NULL REFERENCES dbo.Classes(Id), ParentId INT NULL REFERENCES dbo.Users(Id), Difficulty NVARCHAR(20) NOT NULL DEFAULT 'Medium');
@@ -86,7 +92,7 @@ IF OBJECT_ID('dbo.ParentStudents', 'V') IS NOT NULL EXEC('ALTER VIEW dbo.ParentS
 
         public UserAccount FindUser(string email, string password)
         {
-            const string sql = "SELECT Id, FullName, PasswordHash, Role FROM Users WHERE Email = @email AND IsActive = 1";
+            const string sql = "SELECT Id, FullName, PasswordHash, Role, ProfileImageFileName FROM Users WHERE Email = @email AND IsActive = 1";
             using (var connection = new SqlConnection(connectionString))
             using (var command = new SqlCommand(sql, connection))
             {
@@ -95,8 +101,31 @@ IF OBJECT_ID('dbo.ParentStudents', 'V') IS NOT NULL EXEC('ALTER VIEW dbo.ParentS
                 using (var reader = command.ExecuteReader())
                 {
                     if (!reader.Read() || !VerifyPassword(password, reader.GetString(2))) return null;
-                    return new UserAccount { Id = reader.GetInt32(0), FullName = reader.GetString(1), Role = reader.GetString(3) };
+                    return new UserAccount
+                    {
+                        Id = reader.GetInt32(0),
+                        FullName = reader.GetString(1),
+                        Role = reader.GetString(3),
+                        ProfileImageFileName = reader.IsDBNull(4) ? null : reader.GetString(4)
+                    };
                 }
+            }
+        }
+
+        public void UpdateUserProfile(int userId, string fullName, string profileImageFileName)
+        {
+            const string sql = @"UPDATE Users
+SET FullName = @name, ProfileImageFileName = COALESCE(@image, ProfileImageFileName)
+WHERE Id = @id";
+            using (var connection = new SqlConnection(connectionString))
+            using (var command = new SqlCommand(sql, connection))
+            {
+                command.Parameters.AddWithValue("@id", userId);
+                command.Parameters.AddWithValue("@name", fullName);
+                command.Parameters.Add("@image", System.Data.SqlDbType.NVarChar, 100).Value =
+                    (object)profileImageFileName ?? DBNull.Value;
+                connection.Open();
+                if (command.ExecuteNonQuery() == 0) throw new InvalidOperationException("The account could not be found.");
             }
         }
 
@@ -327,7 +356,7 @@ VALUES (@owner, @title, @course, @type, @youtube, @original, @stored, @created)"
             {
                 command.Parameters.AddWithValue("@owner", material.OwnerId);
                 command.Parameters.AddWithValue("@title", material.Title);
-                command.Parameters.AddWithValue("@course", material.Course);
+                command.Parameters.AddWithValue("@course", NormalizeCourse(material.Course));
                 command.Parameters.AddWithValue("@type", material.Type);
                 command.Parameters.AddWithValue("@youtube", (object)material.YoutubeUrl ?? DBNull.Value);
                 command.Parameters.AddWithValue("@original", (object)material.OriginalFileName ?? DBNull.Value);
@@ -340,11 +369,15 @@ VALUES (@owner, @title, @course, @type, @youtube, @original, @stored, @created)"
 
         public List<Material> GetMaterials(int ownerId, string course)
         {
+            course = NormalizeCourse(course);
             var materials = new List<Material>();
             var sql = @"SELECT Id, OwnerId, Title, Course, Type, YoutubeUrl, OriginalFileName, StoredFileName, CreatedAt
 FROM Materials WHERE OwnerId = @owner";
             var filter = !string.IsNullOrEmpty(course) && course != "All courses";
-            if (filter) sql += " AND (Course = @course OR Course = 'All courses')";
+            if (filter)
+                sql += string.Equals(course, "Counting", StringComparison.OrdinalIgnoreCase)
+                    ? " AND (Course = @course OR Course = 'Numbers' OR Course = 'All courses')"
+                    : " AND (Course = @course OR Course = 'All courses')";
             sql += " ORDER BY CreatedAt DESC";
 
             using (var connection = new SqlConnection(connectionString))
@@ -400,7 +433,7 @@ FROM Materials WHERE Id = @id AND OwnerId = @owner";
                 Id = reader.GetInt32(0),
                 OwnerId = reader.GetInt32(1),
                 Title = reader.GetString(2),
-                Course = reader.GetString(3),
+                Course = NormalizeCourse(reader.GetString(3)),
                 Type = reader.GetString(4),
                 YoutubeUrl = reader.IsDBNull(5) ? null : reader.GetString(5),
                 OriginalFileName = reader.IsDBNull(6) ? null : reader.GetString(6),
@@ -419,7 +452,7 @@ OUTPUT INSERTED.Id VALUES (@owner, @title, @description, @course)";
                 command.Parameters.AddWithValue("@owner", quiz.OwnerId);
                 command.Parameters.AddWithValue("@title", quiz.Title);
                 command.Parameters.AddWithValue("@description", (object)quiz.Description ?? DBNull.Value);
-                command.Parameters.AddWithValue("@course", quiz.Course);
+                command.Parameters.AddWithValue("@course", NormalizeCourse(quiz.Course));
                 connection.Open();
                 return (int)command.ExecuteScalar();
             }
@@ -435,7 +468,7 @@ OUTPUT INSERTED.Id VALUES (@owner, @title, @description, @course)";
                 command.Parameters.AddWithValue("@owner", quiz.OwnerId);
                 command.Parameters.AddWithValue("@title", quiz.Title);
                 command.Parameters.AddWithValue("@description", (object)quiz.Description ?? DBNull.Value);
-                command.Parameters.AddWithValue("@course", quiz.Course);
+                command.Parameters.AddWithValue("@course", NormalizeCourse(quiz.Course));
                 connection.Open();
                 command.ExecuteNonQuery();
             }
@@ -443,12 +476,16 @@ OUTPUT INSERTED.Id VALUES (@owner, @title, @description, @course)";
 
         public List<Quiz> GetQuizzes(int ownerId, string course)
         {
+            course = NormalizeCourse(course);
             var quizzes = new List<Quiz>();
             var sql = @"SELECT z.Id, z.OwnerId, z.Title, z.Description, z.Course, z.CreatedAt,
 (SELECT COUNT(*) FROM QuizQuestions q WHERE q.QuizId = z.Id)
 FROM Quizzes z WHERE z.OwnerId = @owner";
             var filter = !string.IsNullOrEmpty(course) && course != "All courses";
-            if (filter) sql += " AND (z.Course = @course OR z.Course = 'All courses')";
+            if (filter)
+                sql += string.Equals(course, "Counting", StringComparison.OrdinalIgnoreCase)
+                    ? " AND (z.Course = @course OR z.Course = 'Numbers' OR z.Course = 'All courses')"
+                    : " AND (z.Course = @course OR z.Course = 'All courses')";
             sql += " ORDER BY z.CreatedAt DESC";
 
             using (var connection = new SqlConnection(connectionString))
@@ -467,7 +504,7 @@ FROM Quizzes z WHERE z.OwnerId = @owner";
                             OwnerId = reader.GetInt32(1),
                             Title = reader.GetString(2),
                             Description = reader.IsDBNull(3) ? null : reader.GetString(3),
-                            Course = reader.GetString(4),
+                            Course = NormalizeCourse(reader.GetString(4)),
                             CreatedAt = reader.GetDateTime(5),
                             QuestionCount = reader.GetInt32(6)
                         });
@@ -498,7 +535,7 @@ FROM Quizzes z WHERE z.OwnerId = @owner";
                             OwnerId = reader.GetInt32(1),
                             Title = reader.GetString(2),
                             Description = reader.IsDBNull(3) ? null : reader.GetString(3),
-                            Course = reader.GetString(4),
+                            Course = NormalizeCourse(reader.GetString(4)),
                             CreatedAt = reader.GetDateTime(5),
                             Questions = new List<QuizQuestion>()
                         };
@@ -832,6 +869,7 @@ ELSE
         public int Id { get; set; }
         public string FullName { get; set; }
         public string Role { get; set; }
+        public string ProfileImageFileName { get; set; }
     }
 
 }

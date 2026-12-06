@@ -164,8 +164,12 @@
     <Content Include="Content\home.css" />
     <Content Include="Content\hub.css" />
     <Content Include="Content\images\deimiky-logo.svg" />
+    <Content Include="Content\images\NumbersKahlil.jpg" />
+    <Content Include="Content\images\OperationJones.jpg" />
     <Content Include="Content\images\passwordhidden.png" />
     <Content Include="Content\images\passwordview.png" />
+    <Content Include="Content\images\ReadingIrvine.jpg" />
+    <Content Include="Content\images\ShapesMarco.jpg" />
     <Content Include="Content\material.css" />
     <Content Include="Content\netacad-home.css" />
     <Content Include="Content\Shared.css" />
@@ -221,7 +225,6 @@
     <Content Include="Views\Home\Profile.cshtml" />
     <Content Include="Views\Home\Courses\Index.cshtml" />
     <Content Include="Views\Home\Courses\Reading.cshtml" />
-    <Content Include="Views\Home\Courses\Numbers.cshtml" />
     <Content Include="Views\Home\Courses\Counting.cshtml" />
     <Content Include="Views\Home\Courses\Shapes.cshtml" />
     <Content Include="Views\Home\Courses\Calculations.cshtml" />

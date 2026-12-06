@@ -15,3 +15,6 @@
 # Local database files
 *.mdf
 *.ldf
+
+# User-uploaded profile photos
+/Deimiky/App_Data/ProfileImages/

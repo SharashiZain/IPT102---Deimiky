@@ -67,8 +67,8 @@
 }
 
 .hub-courses .topic-card img {
-    height: 9rem;
-    aspect-ratio: auto;
+    height: auto;
+    aspect-ratio: 1 / 1;
     object-fit: cover;
 }
 

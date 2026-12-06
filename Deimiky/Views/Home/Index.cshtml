@@ -1,86 +1,141 @@
 ﻿@{
-    ViewBag.Title = "Math Playground";
+    ViewBag.Title = "Deimiky | Learn and Grow";
 }
 
 @section Styles {
-    <link href="~/Content/about.css" rel="stylesheet" />
     <link href="~/Content/netacad-home.css" rel="stylesheet" />
 }
 
-<!-- ===== HEADER (stays visible while scrolling) ===== -->
-<header class="site-header">
-    <div class="ticker">
-
-        <!-- Track 1: numbers (visible at first) -->
+<header class="site-header" aria-label="Numbers and letters carousel">
+    <div class="ticker" aria-hidden="true">
         <div class="ticker-track" id="numbers-track">
-            <div class="ticker-set">
-                <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
-                <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
-            </div>
-            <div class="ticker-set">
-                <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
-                <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
-            </div>
-            <div class="ticker-set">
-                <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
-                <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
-            </div>
+            <div class="ticker-set"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>
+            <div class="ticker-set"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>
+            <div class="ticker-set"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>
         </div>
-
-        <!-- Track 2: shapes (hidden at first; JavaScript swaps it in) -->
-        <div class="ticker-track is-hidden" id="shapes-track">
-            <div class="ticker-set">
-                <span>●</span><span>■</span><span>▲</span><span>◆</span><span>★</span>
-                <span>⬟</span><span>⬢</span><span>♥</span><span>⬭</span><span>✚</span>
-            </div>
-            <div class="ticker-set">
-                <span>●</span><span>■</span><span>▲</span><span>◆</span><span>★</span>
-                <span>⬟</span><span>⬢</span><span>♥</span><span>⬭</span><span>✚</span>
-            </div>
-            <div class="ticker-set">
-                <span>●</span><span>■</span><span>▲</span><span>◆</span><span>★</span>
-                <span>⬟</span><span>⬢</span><span>♥</span><span>⬭</span><span>✚</span>
-            </div>
+        <div class="ticker-track is-hidden" id="letters-track">
+            <div class="ticker-set"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span><span>I</span><span>J</span><span>K</span><span>L</span><span>M</span><span>N</span><span>O</span><span>P</span><span>Q</span><span>R</span><span>S</span><span>T</span><span>U</span><span>V</span><span>W</span><span>X</span><span>Y</span><span>Z</span></div>
+            <div class="ticker-set"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span><span>I</span><span>J</span><span>K</span><span>L</span><span>M</span><span>N</span><span>O</span><span>P</span><span>Q</span><span>R</span><span>S</span><span>T</span><span>U</span><span>V</span><span>W</span><span>X</span><span>Y</span><span>Z</span></div>
+            <div class="ticker-set"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span><span>I</span><span>J</span><span>K</span><span>L</span><span>M</span><span>N</span><span>O</span><span>P</span><span>Q</span><span>R</span><span>S</span><span>T</span><span>U</span><span>V</span><span>W</span><span>X</span><span>Y</span><span>Z</span></div>
         </div>
-
     </div>
 </header>
 
-<main>
-
-    <!-- ===== HERO: title card + link boxes ===== -->
-    <section class="hero">
-        <div class="title-card">
-            <h1>DEIMIKY</h1>
-            <p>What is DEIMIKY?</p>
-            <br />
-            <p>Deimiky helps young learners build the basics in a fun, friendly way.</p>
-            <br />
-            <p>📖 Learn: reading, numbers, counting, shapes, and simple addition</p>
-            <p>🎯 Practice: fun lessons and quizzes</p>
-            <p>🏆 Celebrate: achievements and certificates</p>
-            <p>👨‍👩‍👧 Guide: parents and teachers can track progress</p>
-            <br />
-            <p>What the name means</p>
-            <p>Discover · Early · Imagination · that Motivates · Inclusive · Kid-centered · Young learners</p>
+<main class="landing-page">
+    <section class="landing-hero">
+        <div class="landing-hero__content">
+            <p class="landing-eyebrow">A brighter way to learn</p>
+            <h1>Build new skills.<br />Grow with confidence.</h1>
+            <p class="landing-hero__intro">Explore playful lessons in reading, counting, shapes, and basic calculation. Learn at your own pace, then celebrate every step forward.</p>
+            <div class="landing-hero__actions">
+                <a class="landing-button landing-button--primary" href="@Url.Action("LearningHub", "Home")">Explore courses</a>
+                @if (Session["User"] == null)
+                {
+                    <a class="landing-button landing-button--secondary" href="@Url.Action("Register", "Home")">Create an account</a>
+                }
+                else
+                {
+                    var user = Session["User"] as MathPlayground.Data.UserAccount;
+                    <a class="landing-button landing-button--secondary" href="@Url.Action(user.Role == "Teacher" ? "TeacherDashboard" : "ParentDashboard", "Home")">Go to your dashboard</a>
+                }
+                <a class="landing-button landing-button--outline" href="@Url.Action("About", "Home")">About us</a>
+            </div>
         </div>
 
-        <a class="hero-link hero-link--about" href="@Url.Action("About", "Home")">About Us</a>
-        @if (Session["User"] == null)
-        {
-            <a class="hero-link hero-link--login" href="@Url.Action("Login", "Home")">Login</a>
-            <a class="hero-link hero-link--regis" href="@Url.Action("Register", "Home")">Register</a>
-        }
-        else
-        {
-            var user = Session["User"] as MathPlayground.Data.UserAccount;
-            <a class="hero-link hero-link--login" href="@Url.Action(user.Role == "Teacher" ? "TeacherDashboard" : "ParentDashboard", "Home")">Go to dashboard</a>
-        }
+        <div class="landing-hero__visual" aria-label="Learning at Deimiky">
+            <div class="landing-hero__image landing-hero__image--main">
+                <img src="~/Content/images/ReadingIrvine.jpg" alt="A learner exploring a classroom library" />
+            </div>
+            <div class="landing-hero__image landing-hero__image--top">
+                <img src="~/Content/images/NumbersKahlil.jpg" alt="A learner practicing numbers" />
+            </div>
+            <div class="landing-hero__image landing-hero__image--bottom">
+                <img src="~/Content/images/OperationJones.jpg" alt="A teacher helping with a math activity" />
+            </div>
+            <span class="landing-hero__spark landing-hero__spark--one" aria-hidden="true">＋</span>
+            <span class="landing-hero__spark landing-hero__spark--two" aria-hidden="true">✦</span>
+        </div>
     </section>
 
-</main>
+    <section class="landing-highlights" aria-label="Learning at a glance">
+        <div class="landing-highlight"><strong>4</strong><span>learning areas</span></div>
+        <div class="landing-highlight"><strong>Learn</strong><span>through short activities</span></div>
+        <div class="landing-highlight"><strong>Practice</strong><span>with quizzes and lessons</span></div>
+        <div class="landing-highlight"><strong>Celebrate</strong><span>progress and achievements</span></div>
+    </section>
 
-@Html.Partial("_ReferencesSection")
+    <section class="landing-section" id="subjects">
+        <div class="landing-section__heading">
+            <p class="landing-eyebrow">Explore Deimiky</p>
+            <h2>Find a learning area</h2>
+            <p>Choose a topic and start with a lesson that fits your learner.</p>
+        </div>
+        <div class="subject-grid">
+            <a class="subject-card" href="@Url.Action("Course", "Home", new { name = "Reading" })">
+                <span class="subject-card__icon" aria-hidden="true">Aa</span>
+                <span class="subject-card__body"><strong>Reading</strong><small>Explore words, stories, and early reading.</small></span>
+                <span class="subject-card__arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="subject-card" href="@Url.Action("Course", "Home", new { name = "Counting" })">
+                <span class="subject-card__icon" aria-hidden="true">123</span>
+                <span class="subject-card__body"><strong>Counting</strong><small>Build number sense one step at a time.</small></span>
+                <span class="subject-card__arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="subject-card" href="@Url.Action("Course", "Home", new { name = "Shapes" })">
+                <span class="subject-card__icon" aria-hidden="true">◇</span>
+                <span class="subject-card__body"><strong>Shapes</strong><small>Notice shapes and patterns around you.</small></span>
+                <span class="subject-card__arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="subject-card" href="@Url.Action("Course", "Home", new { name = "Basic Calculation" })">
+                <span class="subject-card__icon" aria-hidden="true">＋</span>
+                <span class="subject-card__body"><strong>Basic Calculation</strong><small>Try simple addition and other operations.</small></span>
+                <span class="subject-card__arrow" aria-hidden="true">→</span>
+            </a>
+        </div>
+    </section>
+
+    <section class="popular-section" id="popular">
+        <div class="landing-section__heading">
+            <p class="landing-eyebrow">Start exploring</p>
+            <h2>Popular learning areas</h2>
+            <p>Pick a course to see lessons and activities.</p>
+        </div>
+        <div class="course-grid">
+            <a class="course-card" href="@Url.Action("Course", "Home", new { name = "Reading" })">
+                <div class="course-card__image"><img src="~/Content/images/ReadingIrvine.jpg" alt="Reading course" loading="lazy" /></div>
+                <div class="course-card__content"><span class="course-card__tag">BEGINNER</span><h3>Reading Adventures</h3><p>Build confidence with words, stories, and reading practice.</p><span class="course-card__link">Explore Reading <b aria-hidden="true">→</b></span></div>
+            </a>
+            <a class="course-card" href="@Url.Action("Course", "Home", new { name = "Counting" })">
+                <div class="course-card__image"><img src="~/Content/images/NumbersKahlil.jpg" alt="Counting course" loading="lazy" /></div>
+                <div class="course-card__content"><span class="course-card__tag">BEGINNER</span><h3>Counting and Numbers</h3><p>Practice counting and discover how numbers work.</p><span class="course-card__link">Explore Counting <b aria-hidden="true">→</b></span></div>
+            </a>
+            <a class="course-card" href="@Url.Action("Course", "Home", new { name = "Shapes" })">
+                <div class="course-card__image"><img src="~/Content/images/ShapesMarco.jpg" alt="Shapes course" loading="lazy" /></div>
+                <div class="course-card__content"><span class="course-card__tag">BEGINNER</span><h3>Shapes Around Us</h3><p>Learn to recognize shapes, colors, and simple patterns.</p><span class="course-card__link">Explore Shapes <b aria-hidden="true">→</b></span></div>
+            </a>
+            <a class="course-card" href="@Url.Action("Course", "Home", new { name = "Basic Calculation" })">
+                <div class="course-card__image"><img src="~/Content/images/OperationJones.jpg" alt="Basic calculation course" loading="lazy" /></div>
+                <div class="course-card__content"><span class="course-card__tag">BEGINNER</span><h3>Math Foundations</h3><p>Try simple calculations with friendly guided activities.</p><span class="course-card__link">Explore Math <b aria-hidden="true">→</b></span></div>
+            </a>
+        </div>
+        <a class="landing-button landing-button--outline" href="@Url.Action("LearningHub", "Home")">View all learning areas</a>
+    </section>
+
+    <section class="landing-cta">
+        <div>
+            <p class="landing-eyebrow">Learning is better together</p>
+            <h2>Help every learner take the next step.</h2>
+            <p>Parents and teachers can guide activities and follow learner progress.</p>
+        </div>
+        <a class="landing-button landing-button--primary" href="@Url.Action("About", "Home")">Discover Deimiky</a>
+    </section>
+
+    <footer class="landing-footer">
+        <a href="@Url.Action("About", "Home")">About Deimiky</a>
+        <a href="@Url.Action("References", "Home")">References</a>
+        <span>© @DateTime.Now.Year Deimiky</span>
+    </footer>
+</main>
 
 @section Scripts {
     <script src="~/Scripts/home.js"></script>

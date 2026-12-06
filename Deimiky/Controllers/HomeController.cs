@@ -1,5 +1,9 @@
-﻿using System.Web.Mvc;
-using System;
+﻿using System;
+using System.Drawing;
+using System.Drawing.Imaging;
+using System.IO;
+using System.Web;
+using System.Web.Mvc;
 using MathPlayground.Data;
 
 // Keep the namespace line your project already has in this file.
@@ -11,9 +15,9 @@ namespace MathPlayground.Controllers
         public ActionResult Index() { return View(); }
         public ActionResult About() { return View(); }
         public ActionResult References() { return View(); }
-        public ActionResult Numbers() { return View(); }
+        public ActionResult Numbers() { return RedirectToAction("Course", new { name = "Counting" }); }
         public ActionResult Shapes() { return View(); }
-        public ActionResult Counting() { return View(); }
+        public ActionResult Counting() { return RedirectToAction("Course", new { name = "Counting" }); }
         public ActionResult Operations() { return View(); }
 
         public ActionResult LearningHub() { return View(); }
@@ -118,11 +122,105 @@ namespace MathPlayground.Controllers
             return View(user);
         }
 
+        [HttpPost, ValidateAntiForgeryToken]
+        public ActionResult UpdateProfile(string fullName, HttpPostedFileBase profileImage)
+        {
+            var user = Session["User"] as UserAccount;
+            if (user == null) return RedirectToAction("Login");
+
+            fullName = (fullName ?? "").Trim();
+            if (fullName.Length == 0 || fullName.Length > 120)
+            {
+                TempData["ProfileError"] = "Enter a name between 1 and 120 characters.";
+                return RedirectToAction("Profile");
+            }
+
+            string newFileName = null;
+            string newFilePath = null;
+            if (profileImage != null && profileImage.ContentLength > 0)
+            {
+                var extension = Path.GetExtension(profileImage.FileName).ToLowerInvariant();
+                if (profileImage.ContentLength > 4 * 1024 * 1024 ||
+                    (extension != ".jpg" && extension != ".jpeg" && extension != ".png"))
+                {
+                    TempData["ProfileError"] = "Choose a JPG or PNG image smaller than 4 MB.";
+                    return RedirectToAction("Profile");
+                }
+
+                var imageFolder = Server.MapPath("~/App_Data/ProfileImages");
+                Directory.CreateDirectory(imageFolder);
+                newFileName = Guid.NewGuid().ToString("N") + ".jpg";
+                newFilePath = Path.Combine(imageFolder, newFileName);
+
+                try
+                {
+                    using (var image = Image.FromStream(profileImage.InputStream, false, true))
+                    {
+                        if (image.Width > 4096 || image.Height > 4096)
+                            throw new InvalidDataException();
+                        using (var bitmap = new Bitmap(image)) bitmap.Save(newFilePath, ImageFormat.Jpeg);
+                    }
+                }
+                catch
+                {
+                    TryDeleteProfileImage(newFileName);
+                    TempData["ProfileError"] = "The selected file is not a valid image.";
+                    return RedirectToAction("Profile");
+                }
+            }
+
+            var oldFileName = user.ProfileImageFileName;
+            try
+            {
+                repository.UpdateUserProfile(user.Id, fullName, newFileName);
+                user.FullName = fullName;
+                if (newFileName != null) user.ProfileImageFileName = newFileName;
+                Session["User"] = user;
+                TempData["ProfileSuccess"] = "Your profile settings were saved.";
+            }
+            catch
+            {
+                TryDeleteProfileImage(newFileName);
+                TempData["ProfileError"] = "Your profile settings could not be saved. Please try again.";
+                return RedirectToAction("Profile");
+            }
+
+            if (newFileName != null && !string.IsNullOrEmpty(oldFileName)) TryDeleteProfileImage(oldFileName);
+
+            return RedirectToAction("Profile");
+        }
+
+        public ActionResult ProfileImage()
+        {
+            var user = Session["User"] as UserAccount;
+            if (user == null || string.IsNullOrEmpty(user.ProfileImageFileName)) return HttpNotFound();
+
+            var fileName = Path.GetFileName(user.ProfileImageFileName);
+            var path = Server.MapPath("~/App_Data/ProfileImages/" + fileName);
+            if (!System.IO.File.Exists(path)) return HttpNotFound();
+
+            Response.Cache.SetCacheability(HttpCacheability.NoCache);
+            Response.Cache.SetNoStore();
+            return File(path, "image/jpeg");
+        }
+
+        private void TryDeleteProfileImage(string fileName)
+        {
+            if (string.IsNullOrEmpty(fileName)) return;
+            var path = Path.Combine(Server.MapPath("~/App_Data/ProfileImages"), Path.GetFileName(fileName));
+            try
+            {
+                if (System.IO.File.Exists(path)) System.IO.File.Delete(path);
+            }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
+        }
+
         public ActionResult Course(string name)
         {
             var courseName = (name ?? "Reading").Trim();
-            var viewName = courseName.Equals("Numbers", StringComparison.OrdinalIgnoreCase) ? "Numbers" :
-                courseName.Equals("Counting", StringComparison.OrdinalIgnoreCase) ? "Counting" :
+            if (courseName.Equals("Numbers", StringComparison.OrdinalIgnoreCase)) courseName = "Counting";
+            var viewName = courseName.Equals("Counting", StringComparison.OrdinalIgnoreCase) ? "Counting" :
                 courseName.Equals("Shapes", StringComparison.OrdinalIgnoreCase) ? "Shapes" :
                 courseName.Equals("Basic Calculation", StringComparison.OrdinalIgnoreCase) ? "Calculations" : "Reading";
             return View("~/Views/Home/Courses/" + viewName + ".cshtml", (object)courseName);
